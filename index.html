@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Belajar 2027 (HP)</title>
+<meta name="theme-color" content="#23395d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#eef1f4;--sf:#fff;--tx:#1d2733;--mu:#5d6b7a;--ln:#d5dce3;--ac:#23395d;--ac2:#fff;--ok:#2f7d5b;--okb:#e1f2ea;--bad:#b3402f;--badb:#f8e4e0;--mid:#f1ead2}
+@media(prefers-color-scheme:dark){:root{--bg:#141a22;--sf:#1d2631;--tx:#e6ebf1;--mu:#93a1b1;--ln:#2f3b49;--ac:#8fb0e6;--ac2:#10161e;--ok:#6cc79d;--okb:#17332a;--bad:#ef8a78;--badb:#3a201c;--mid:#3a3420}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Segoe UI","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 16px 64px}
+h1{font:600 1.35rem "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;margin:8px 0 12px}
+h2{font-size:1.05rem;margin:22px 0 10px}
+nav{display:flex;gap:4px;border-bottom:2px solid var(--ln);margin-bottom:20px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;color:var(--mu);font:inherit;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ac);border-color:var(--ac);font-weight:600}
+button,select,textarea{font:inherit;color:inherit}
+.btn{background:var(--ac);color:var(--ac2);border:0;border-radius:6px;padding:10px 18px;cursor:pointer}
+.btn.alt{background:none;color:var(--ac);border:1px solid var(--ac)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{background:none;border:0;color:var(--ac);cursor:pointer;padding:4px 0;margin-bottom:8px;text-decoration:underline}
+:is(.btn,.link,nav button,.opt,.card):focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.box{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:20px}
+.q{font:1.25rem/1.7 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;margin:6px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:11px 14px;margin:8px 0;cursor:pointer;font-size:1.05rem}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--badb);border-color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.mu{color:var(--mu);font-size:.92rem}
+.jp{font:600 3rem/1.3 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;text-align:center;margin:20px 0 8px;overflow-wrap:anywhere}
+.back{text-align:center;min-height:72px}.back b{font-size:1.3rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--ln)}
+.tag{padding:2px 9px;border-radius:99px;font-size:.82rem;white-space:nowrap}
+.t-ok{background:var(--okb);color:var(--ok)}.t-bad{background:var(--badb);color:var(--bad)}.t-na{background:var(--mid);color:var(--mu)}
+textarea{width:100%;min-height:110px;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:10px}
+select{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:9px;max-width:100%}
+.weak{margin:0 0 16px;padding:14px 16px;border-left:4px solid var(--bad);background:var(--badb);border-radius:0 6px 6px 0}
+.lv{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin-bottom:16px;padding:16px 20px}
+.lvn{grid-row:1/4;font:600 3.2rem/1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;color:var(--ac);text-align:center;min-width:64px}
+.lvn small{display:block;font:.8rem/1.4 "Segoe UI",system-ui,sans-serif;color:var(--mu)}
+.bar{height:9px;background:var(--bg);border:1px solid var(--ln);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .4s}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.card{text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:20px;cursor:pointer;display:block;width:100%}
+.card:hover{border-color:var(--ac)}
+.card .nm{font-weight:600;font-size:1.1rem}
+.card .big{font:600 2.6rem/1.2 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;color:var(--ac);margin:6px 0}
+.card .bar{margin:8px 0}
+.sh{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.sh .big{font:600 3.4rem/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;color:var(--ac);min-width:84px;text-align:center}
+.sh>div:last-child{flex:1}
+details{margin-top:10px}summary{cursor:pointer;color:var(--ac)}
+@media(max-width:700px){
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-size:17px}
+main{padding:calc(12px + env(safe-area-inset-top)) 12px calc(56px + env(safe-area-inset-bottom))}
+input,select,textarea{font-size:16px}
+.btn{min-height:46px;padding:12px 18px}
+.opt{min-height:54px;font-size:1.1rem;padding:14px 16px}
+nav button{padding:14px 16px}
+.box{padding:16px}
+.cards{grid-template-columns:1fr}
+.jp{font-size:2.6rem}
+.lv{grid-template-columns:68px 1fr;gap:4px 12px;padding:14px}
+.lvn{font-size:2.6rem;min-width:0}
+.sh{flex-direction:column;align-items:flex-start;gap:6px}
+.sh .big{text-align:left;font-size:2.8rem;min-width:0}
+.ex td:nth-child(2),.ex th:nth-child(2),.ex td:nth-child(5),.ex th:nth-child(5){display:none}
+td,th{padding:10px 4px}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Belajar 2027</h1>
+<div id="lv" class="box lv" aria-live="polite"></div>
+<div id="v"></div>
+</main>
+<script>
+const KEY='belajar-v2';
+const SUBJ={
+ jp:{nm:'Bahasa Jepang',vl:'Kotoba',N:50,stages:[['N5',1,25],['N4',26,50]],lab:t=>'Bab '+t},
+ en:{nm:'Bahasa Inggris',vl:'Kosakata',stages:[['A2',1,6],['B1',7,12],['B2',13,18]],T:['Present simple dan continuous','Past simple dan continuous','Future: will dan going to','Comparatives dan superlatives','Articles','Prepositions waktu dan tempat','Present perfect','Modals','Conditionals 1 dan 2','Passive voice','Relative clauses','Phrasal verbs','Reported speech','Conditionals 3 dan mixed','Wish dan unreal past','Gerund dan infinitive','Linking words','Business vocabulary dan email']},
+ bi:{nm:'BI Analyst',vl:'Istilah',stages:[['Fondasi',1,4],['SQL',5,10],['Power BI',11,16]],T:['Tipe dan kualitas data','Fungsi Excel','Pivot Table','Power Query','SELECT dan WHERE','GROUP BY dan HAVING','JOIN dan UNION','Subquery dan CTE','Window function','Tanggal dan teks di SQL','Pemodelan data','DAX dasar','Visualisasi','Power BI Service','Data storytelling','Latihan soal PL-300']}
+};
+for(const k in SUBJ){const s=SUBJ[k];if(s.T){s.N=s.T.length;s.lab=t=>s.T[t-1]}}
+const KEYS=Object.keys(SUBJ);
+const RANKS=['初心者 Pemula','見習い Murid magang','学習者 Pelajar','挑戦者 Penantang','実力者 Berkemampuan','達人 Mahir'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const V=(a)=>a.map(x=>({f:x[0],r:x[1],m:x[2],t:x[3],box:0,due:0}));
+const Qs=(a)=>a.map(x=>({q:x[0],o:x[1],a:0,t:x[2]}));
+function seed(){return{d:{
+ jp:{v:V([['起きる','おきる','bangun',4],['寝る','ねる','tidur',4],['働く','はたらく','bekerja',4],['休む','やすむ','beristirahat',4],['毎朝','まいあさ','setiap pagi',4],['忙しい','いそがしい','sibuk',8],['難しい','むずかしい','sulit',8],['便利','べんり','praktis',8],['先週','せんしゅう','minggu lalu',12],['覚える','おぼえる','menghafal',17],['忘れる','わすれる','lupa',17],['会議','かいぎ','rapat',14],['予定','よてい','rencana',14],['準備','じゅんび','persiapan',14],['残業','ざんぎょう','lembur',14]]),
+  q:Qs([['彼は会社員です。私___会社員です。',['も','の','を','が'],1],['これは私___本です。',['の','も','を','は'],2],['駅___行きます。',['へ','を','が','の'],5],['パン___食べます。',['を','に','の','も'],6],['昨日は雨___。',['でした','です','ます','だろう'],12],['水を___ください。',['飲んで','飲み','飲む','飲んだ'],14],['写真を撮っ___いいですか。',['ても','たら','ながら','ので'],15],['ご飯を食べ___、薬を飲みます。',['てから','ないで','ながら','ても'],16],['ここで写真を撮ら___ください。',['ないで','なくて','ないと','なかった'],17],['日本語を話す___ができます。',['こと','の','もの','ところ'],18],['日本へ行った___があります。',['こと','もの','ところ','はず'],19],['彼は来ない___思います。',['と','を','に','で'],21],['明日雨が降っ___、行きません。',['たら','ても','ながら','ので'],25]]),st:{}},
+ en:{v:V([['schedule','','jadwal',18],['deadline','','tenggat',18],['improve','','meningkatkan',18],['require','','mensyaratkan',18],['report','','laporan',18],['available','','tersedia',18],['remove','','menghapus',18],['column','','kolom',18]]),
+  q:Qs([['She ___ to work every day.',['goes','is going','went','go'],1],['I ___ dinner when he called.',['was cooking','cooked','am cooking','cook'],2],['We ___ the report tomorrow.',['will send','sent','send','have sent'],3],['This laptop is ___ than that one.',['faster','fast','fastest','more fast'],4],['I have ___ finished the report.',['already','yet','ago','since'],7],['You ___ wear a helmet here. It is the rule.',['must','might','would','can'],8],['If I ___ more time, I would study more.',['had','have','will have','has'],9],['The report ___ by the manager yesterday.',['was reviewed','reviewed','is reviewing','reviews'],10]]),st:{}},
+ bi:{v:V([['JOIN','','Menggabungkan baris dari dua tabel lewat kolom yang cocok',7],['GROUP BY','','Mengelompokkan baris untuk fungsi agregasi',6],['HAVING','','Filter untuk hasil agregasi',6],['Primary key','','Kolom yang mengidentifikasi tiap baris secara unik',5],['Measure','','Perhitungan DAX yang berubah mengikuti filter',12],['Calculated column','','Kolom baru hasil rumus DAX, dihitung per baris',12],['Power Query','','Alat untuk membersihkan dan mengubah data',4],['Pivot Table','','Tabel ringkasan interaktif dari data mentah',3]]),
+  q:Qs([['Klausa SQL untuk memfilter hasil agregasi adalah ___',['HAVING','WHERE','ORDER BY','LIMIT'],6],['JOIN yang hanya mengembalikan baris cocok di kedua tabel adalah ___',['INNER JOIN','LEFT JOIN','FULL JOIN','CROSS JOIN'],7],['Hitungan dinamis di Power BI yang mengikuti filter disebut ___',['Measure','Calculated column','Relationship','Hierarchy'],12],['Alat di Power BI Desktop untuk membersihkan data sebelum dimuat adalah ___',['Power Query','DAX Studio','Report View','Q&A'],4],['Tabel berisi angka transaksi yang terhubung ke banyak tabel kecil disebut ___',['Fact table','Dimension table','Lookup list','Pivot'],11],['Fungsi Excel untuk mencari nilai di tabel adalah ___',['XLOOKUP','SUMIF','COUNTA','TEXT'],2]]),st:{}}},
+ cur:{jp:0,en:0,bi:1},xp:0,days:[],view:'home',tab:'quiz'}}
+function migrate(s){try{const o=JSON.parse(localStorage.getItem('nihongo-coach-v1'));if(o&&o.vocab){s.d.jp={v:o.vocab.map(x=>({f:x.jp,r:x.rd,m:x.ar,t:x.bab,box:x.box,due:x.due})),q:o.qs.map(x=>({q:x.q,o:x.o,a:x.a,t:x.bab})),st:o.st||{}};s.xp=o.xp||0;s.days=o.days||[]}}catch(e){}return s}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.d&&r.d.bi)return r}catch(e){}return migrate(seed())}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+/* XP dan streak */
+const dayKey=k=>{const d=new Date(Date.now()-k*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function streak(){const ds=S.days||[];let k=ds.includes(dayKey(0))?0:1,n=0;while(ds.includes(dayKey(k))){n++;k++}return n}
+function addXP(n){S.xp=(S.xp||0)+n;if(!S.days.includes(dayKey(0)))S.days.push(dayKey(0));save();hdr()}
+function hdr(){
+  const xp=S.xp||0,lv=Math.floor(Math.sqrt(xp/25))+1,cur=25*(lv-1)**2,nxt=25*lv*lv,pct=Math.round((xp-cur)/(nxt-cur)*100);
+  $('lv').innerHTML=`<div class="lvn">${lv}<small>Level belajar</small></div><div><b>${RANKS[Math.min(lv-1,RANKS.length-1)]}</b> <span class="mu">· Beruntun ${streak()} hari</span></div>${bar(pct)}<div class="mu">${xp-cur} / ${nxt-cur} XP menuju level ${lv+1}</div>`;
+}
+const bar=p=>`<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`;
+
+/* Status topik dan level */
+function stat(s,t){
+  const d=S.d[s],a=d.st[t]||[0,0],vs=d.v.filter(x=>x.t===t),vm=vs.filter(x=>x.box>=3).length,seen=vs.filter(x=>x.box>0||x.due>0).length;
+  const qp=a[1]>=3?a[0]/a[1]:null,vp=vs.length&&seen?vm/vs.length:null;
+  let k='na';if(qp!==null||vp!==null)k=((qp!==null&&qp<.7)||(vp!==null&&vp<.5))?'bad':'ok';
+  return{a,vs,vm,k};
+}
+function lvInfo(s){
+  const st=SUBJ[s].stages,i=Math.min(S.cur[s],st.length-1),[nm,a,b]=st[i];let ok=0,bad=0;
+  for(let t=a;t<=b;t++){const k=stat(s,t).k;if(k==='ok')ok++;if(k==='bad')bad++}
+  const n=b-a+1;return{nm,ok,bad,n,pct:Math.round(ok/n*100),next:st[i+1]?st[i+1][0]:null,unit:s==='jp'?'bab':'topik'};
+}
+
+/* Navigasi */
+function home(){clearInterval(TM);S.view='home';save();hdr();
+  $('v').innerHTML=`<h2>Pilih materi</h2><div class="cards">${KEYS.map(s=>{const L=lvInfo(s);return`<button class="card" onclick="openS('${s}')"><div class="nm">${SUBJ[s].nm}</div><div class="mu">Level pemahaman saat ini</div><div class="big">${esc(L.nm)}</div>${bar(L.pct)}<div class="mu">${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}</div></button>`}).join('')}</div><h2>Cadangan data</h2><div class="box"><p class="mu">Progres tersimpan hanya di perangkat ini. Unduh cadangan di satu perangkat, lalu pulihkan di perangkat lain. Jadwal ujian ikut terbawa.</p><div class="row"><button class="btn alt" onclick="expData()">Unduh cadangan</button><label class="btn alt" style="display:inline-block;cursor:pointer">Pulihkan dari file<input type="file" accept=".json,application/json" hidden onchange="impData(this.files[0])"></label></div><p class="mu" id="bk" role="status"></p></div>`}
+function expData(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='belajar-cadangan-'+dayKey(0)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('bk').textContent='Cadangan diunduh.'}
+function impData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.d||!o.d.jp||!o.ex)throw 0;if(!confirm('Timpa semua data di perangkat ini dengan cadangan?'))return;S=o;save();location.reload()}catch(e){$('bk').textContent='File cadangan tidak valid.'}};r.readAsText(f)}
+function openS(s){S.view=s;S.tab='exam';save();subj()}
+function go(t){S.tab=t;save();subj()}
+const TABS=[['exam','Ujian level'],['quiz','Latihan soal'],['vocab','Kosakata'],['prog','Progres'],['data','Tambah data']];
+function subj(){
+  clearInterval(TM);const s=S.view,L=lvInfo(s),sj=SUBJ[s];hdr();
+  const hint=L.pct===100&&L.next?`Semua ${L.unit} level ${L.nm} sudah dikuasai. Siap naik ke ${L.next}? Atur level di bawah.`:`Kuasai semua ${L.unit} level ${L.nm}${L.next?' untuk naik ke '+L.next:''}.`;
+  $('v').innerHTML=`<button class="link" onclick="home()">Kembali ke dashboard</button><div class="box sh"><div class="big">${esc(L.nm)}</div><div><b>${sj.nm}</b><div class="mu">Level pemahaman saat ini</div>${bar(L.pct)}<div class="mu">${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}</div><div class="mu">Ujian lulus: ${passed(s)} dari ${SUBJ[s].stages.length*SETS} (batas skor ${PASS}).</div><div class="mu">${hint}</div><label class="mu">Atur level: <select onchange="setLv('${s}',+this.value)">${sj.stages.map((x,i)=>`<option value="${i}"${i===S.cur[s]?' selected':''}>${x[0]}</option>`).join('')}</select></label></div></div><nav>${TABS.map(x=>`<button class="${x[0]===S.tab?'on':''}" onclick="go('${x[0]}')">${x[0]==='vocab'?sj.vl:x[1]}</button>`).join('')}</nav><div id="t"></div>`;
+  ({exam:vExam,quiz:vQuiz,vocab:vVocab,prog:vProg,data:vData})[S.tab]();
+}
+const topSel=(id)=>{const s=S.view;return`<select id="${id}"><option value="0">Semua topik</option>${Array.from({length:SUBJ[s].N},(_,i)=>`<option value="${i+1}">${esc(s==='jp'?'Bab '+(i+1):(i+1)+'. '+SUBJ[s].lab(i+1))}</option>`).join('')}</select>`};
+
+/* Latihan soal */
+let Q={};
+function qLim(){const s=S.view,g=SUBJ[s].stages[Math.min(S.cur[s],SUBJ[s].stages.length-1)];return{nm:g[0],b:g[2]}}
+function vQuiz(){const s=S.view,L=qLim(),n=S.d[s].q.filter(q=>q.t<=L.b).length;
+  $('t').innerHTML=`<div class="box"><p class="mu">Level saat ini: <b>${esc(L.nm)}</b>. Soal diacak dari semua ${s==='jp'?'bab':'topik'} 1-${L.b} (${n} soal tersedia), jadi tidak ada materi di atas levelmu. Tambah soal sendiri di tab Tambah data.</p><div class="row"><button class="btn" onclick="startQ()">Mulai 10 soal</button></div></div>`}
+function startQ(){
+  const L=qLim(),pool=S.d[S.view].q.filter(q=>q.t<=L.b);
+  if(!pool.length){$('t').innerHTML='<div class="box">Belum ada soal untuk level ini. Tambahkan di tab Tambah data.<div class="row"><button class="btn alt" onclick="go(\'quiz\')">Kembali</button></div></div>';return}
+  Q={list:pool.slice().sort(()=>Math.random()-.5).slice(0,10),i:0,ok:0};showQ();
+}
+function showQ(){
+  const q=Q.list[Q.i],sj=SUBJ[S.view];
+  if(!q){const p=Math.round(Q.ok/Q.list.length*100);
+    $('t').innerHTML=`<div class="box"><div class="q">Skor ${Q.ok} / ${Q.list.length} (${p}%)</div><p class="mu">${p>=70?'Bagus. Lanjutkan ke topik berikutnya.':'Topik yang salah akan ditandai Perlu diulang di tab Progres.'}</p><div class="row"><button class="btn" onclick="go('quiz')">Latihan lagi</button><button class="btn alt" onclick="go('prog')">Lihat progres</button></div></div>`;hdr();return}
+  const idx=q.o.map((_,i)=>i).sort(()=>Math.random()-.5);
+  $('t').innerHTML=`<div class="box"><div class="mu">Soal ${Q.i+1} dari ${Q.list.length} · ${esc(S.view==='jp'?'Bab '+q.t:sj.lab(q.t))}</div><div class="q">${esc(q.q)}</div>${idx.map(i=>`<button class="opt" data-i="${i}">${esc(q.o[i])}</button>`).join('')}<div id="fb"></div></div>`;
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(b,q));
+}
+function ans(btn,q){
+  const i=+btn.dataset.i,right=i===q.a,d=S.d[S.view];
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.i===q.a)b.classList.add('ok')});
+  if(!right)btn.classList.add('no');else Q.ok++;
+  const a=d.st[q.t]||(d.st[q.t]=[0,0]);a[1]++;if(right)a[0]++;addXP(right?10:1);
+  $('fb').innerHTML=`<div class="row"><button class="btn" onclick="Q.i++;showQ()">${Q.i+1===Q.list.length?'Lihat skor':'Soal berikutnya'}</button></div>`;
+  $('fb').querySelector('button').focus();
+}
+
+/* Kosakata */
+const DAYS=[0,1,3,7,14];let C=null,flip=false;
+function vVocab(){
+  const v=S.d[S.view].v,d=v.filter(x=>x.due<=Date.now());
+  if(!d.length){const nx=v.map(x=>x.due).sort((a,b)=>a-b)[0];
+    $('t').innerHTML=`<div class="box"><div class="q">Tidak ada kartu yang jatuh tempo.</div><p class="mu">Total ${v.length} kartu.${nx?' Kartu berikutnya: '+new Date(nx).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})+'.':''}</p></div>`;return}
+  C=d[Math.floor(Math.random()*d.length)];flip=false;drawC(d.length);
+}
+function drawC(n){
+  const s=S.view,big=C.f.length>10?'1.7rem':C.f.length>5?'2.4rem':'3rem';
+  $('t').innerHTML=`<div class="box"><div class="mu">${n} kartu jatuh tempo · ${esc(s==='jp'?'Bab '+C.t:SUBJ[s].lab(C.t))} · Kotak ${C.box+1} dari 5</div><div class="jp" style="font-size:${big}">${esc(C.f)}</div><div class="back">${flip?`${C.r?`<b>${esc(C.r)}</b><br>`:''}${esc(C.m)}`:''}</div><div class="row" style="justify-content:center">${flip?`<button class="btn alt" onclick="rate(0)">Lupa</button><button class="btn" onclick="rate(1)">Ingat</button>`:`<button class="btn" onclick="flip=true;drawC(${n})">Tampilkan jawaban</button>`}</div></div>`;
+}
+function rate(ok){
+  if(ok){C.box=Math.min(C.box+1,4);C.due=Date.now()+DAYS[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}
+  addXP(ok?5:1);vVocab();
+}
+
+/* Progres */
+function vProg(){
+  const s=S.view,sj=SUBJ[s],L=lvInfo(s),R=[];for(let t=1;t<=sj.N;t++)R.push({t,...stat(s,t)});
+  const weak=R.filter(r=>r.k==='bad'),lab={ok:'Dikuasai',bad:'Perlu diulang',na:'Belum ada data'},cl={ok:'t-ok',bad:'t-bad',na:'t-na'};
+  $('t').innerHTML=(weak.length?`<div class="weak"><b>Perlu diulang:</b> ${weak.map(r=>esc(s==='jp'?'bab '+r.t:sj.lab(r.t))).join(', ')}</div>`:'<p class="mu">Kerjakan latihan soal dan review kartu. Topik dikuasai bila soal 70% ke atas dan kartu matang 50% ke atas.</p>')+
+  `<div class="box" style="padding:8px 14px;overflow-x:auto"><table><tr><th>Topik</th><th>Soal benar</th><th>Kartu matang</th><th>Status</th></tr>${R.map(r=>`<tr${r.t>=1&&sj.stages[S.cur[s]]&&r.t>=sj.stages[S.cur[s]][1]&&r.t<=sj.stages[S.cur[s]][2]?' style="font-weight:600"':''}><td>${esc(s==='jp'?'Bab '+r.t:r.t+'. '+sj.lab(r.t))}</td><td>${r.a[1]?`${r.a[0]}/${r.a[1]} (${Math.round(r.a[0]/r.a[1]*100)}%)`:'-'}</td><td>${r.vs.length?`${r.vm}/${r.vs.length}`:'-'}</td><td><span class="tag ${cl[r.k]}">${lab[r.k]}</span></td></tr>`).join('')}</table></div><p class="mu">Baris tebal adalah topik level ${esc(L.nm)}.</p><div class="row"><button class="btn alt" onclick="if(confirm('Hapus progres soal dan reset kartu untuk materi ini?')){const d=S.d[S.view];d.st={};d.v.forEach(v=>{v.box=0;v.due=0});save();go('prog')}">Reset progres materi ini</button></div>`;
+}
+
+/* Tambah data */
+function vData(){
+  const s=S.view,sj=SUBJ[s],ex=s==='jp'?['会議|かいぎ|rapat|14','私は学生___。|です;ます;でした;だ|1|1']:s==='en'?['deadline||tenggat|18','She ___ to work.|goes;go;going;went|1|1']:['JOIN||Menggabungkan tabel|7','Klausa filter agregasi ___|HAVING;WHERE;LIMIT;TOP|1|6'];
+  $('t').innerHTML=`<div class="box"><b>Tambah kartu</b><p class="mu">Satu baris satu kartu: depan | bacaan (boleh kosong) | arti | nomor topik</p><textarea id="iv" placeholder="${esc(ex[0])}"></textarea><div class="row"><button class="btn" onclick="addV()">Tambah kartu</button></div>
+  <hr style="border:0;border-top:1px solid var(--ln);margin:20px 0"><b>Tambah soal</b><p class="mu">Satu baris satu soal: soal | opsi1;opsi2;opsi3;opsi4 | nomor jawaban benar | nomor topik. Tulis ___ untuk bagian kosong.</p><textarea id="iq" placeholder="${esc(ex[1])}"></textarea><div class="row"><button class="btn" onclick="addQ()">Tambah soal</button></div><p id="msg" class="mu" role="status"></p>
+  ${s==='jp'?`<p class="mu">Nomor topik = nomor bab (1 sampai ${sj.N}).</p>`:`<details><summary>Daftar nomor topik</summary><p class="mu">${sj.T.map((x,i)=>(i+1)+' = '+esc(x)).join('<br>')}</p></details>`}</div>`;
+}
+const lines=id=>$(id).value.split('\n').map(l=>l.trim()).filter(Boolean);
+function addV(){const d=S.d[S.view],N=SUBJ[S.view].N;let n=0;
+  lines('iv').forEach(l=>{const p=l.split('|').map(x=>x.trim()),t=+p[3];if(p.length>=4&&p[0]&&p[2]&&t>=1&&t<=N){d.v.push({f:p[0],r:p[1],m:p[2],t,box:0,due:0});n++}});
+  save();$('iv').value='';$('msg').textContent=`${n} kartu ditambahkan.`}
+function addQ(){const d=S.d[S.view],N=SUBJ[S.view].N;let n=0;
+  lines('iq').forEach(l=>{const p=l.split('|').map(x=>x.trim()),o=(p[1]||'').split(';').map(x=>x.trim()).filter(Boolean),a=+p[2]-1,t=+p[3];
+    if(p[0]&&o.length>=2&&a>=0&&a<o.length&&t>=1&&t<=N){d.q.push({q:p[0],o,a,t});n++}});
+  save();$('iq').value='';$('msg').textContent=`${n} soal ditambahkan.`}
+
+/* Ujian level */
+const PASS=90,SLOTS=[6,12,18],SETS=60;let TM=null,NT=null;
+const shuf=a=>a.slice().sort(()=>Math.random()-.5);
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function slotIdx(d=new Date()){const dn=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),p=SLOTS.filter(h=>h<=d.getHours()).length;return p?dn*3+p-1:(dn-1)*3+2}
+function slotTime(i){const dn=Math.floor(i/3);return new Date(1970,0,1+dn,SLOTS[i-dn*3])}
+const fmtT=i=>slotTime(i).toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+function pool(s){
+  const d=S.d[s],v=d.v,out=d.q.map(x=>({q:x.q,o:x.o.slice(),a:x.o[x.a],t:x.t}));
+  v.forEach(c=>{
+    const a=shuf(v.filter(x=>x!==c&&x.m!==c.m)).slice(0,3),b=shuf(v.filter(x=>x!==c&&x.f!==c.f)).slice(0,3);
+    if(a.length===3)out.push({q:'Arti "'+c.f+(c.r?' ('+c.r+')':'')+'" adalah ...',o:[c.m,...a.map(x=>x.m)],a:c.m,t:c.t});
+    if(b.length===3)out.push({q:'"'+c.m+'" disebut ...',o:[c.f,...b.map(x=>x.f)],a:c.f,t:c.t});
+  });
+  return out;
+}
+function setItems(s,si,k){
+  const b=SUBJ[s].stages[si][2],P=pool(s).filter(x=>x.t<=b),r=rng(si*100003+k*7919+s.charCodeAt(0)),ix=P.map((_,i)=>i);
+  for(let i=ix.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}
+  return ix.slice(0,Math.min(25+k%6,P.length)).map(i=>P[i]);
+}
+const bestOf=(x,si,k)=>{const a=x.log.filter(l=>l.st===si&&l.k===k);return a.length?Math.max(...a.map(l=>l.score)):null};
+const passed=s=>{const x=S.ex[s];let n=0;SUBJ[s].stages.forEach((_,si)=>{for(let k=0;k<SETS;k++){const b=bestOf(x,si,k);if(b!==null&&b>=PASS)n++}});return n};
+function setLv(s,si){const x=S.ex[s];if(x.anc[si]==null)x.anc[si]=slotIdx();x.v=si;x.act=null;S.cur[s]=si;save();subj()}
+function vExam(){
+  const s=S.view,x=S.ex[s],ST=SUBJ[s].stages;clearInterval(TM);
+  if(x.act){if(x.act.end<=Date.now()){finish(s,true);return}showE();return}
+  const si=Math.min(x.v==null?S.cur[s]:x.v,ST.length-1),l=x.last;
+  let h=`<div class="row">${ST.map((g,i)=>`<button class="btn${i===si?'':' alt'}" onclick="S.ex['${s}'].v=${i};vExam()">${esc(g[0])}</button>`).join('')}</div>`;
+  if(l)h+=`<div class="box" style="margin-bottom:16px"><div class="q">${l.pass?'Lulus':'Belum lulus'} · skor ${l.score}</div><p class="mu">${esc(l.label)} · ${l.ok} dari ${l.n} benar${l.to?' · waktu habis':''}. Batas lulus ${PASS}. Ujian berikutnya terbuka sesuai jam dan bila skor ujian ini ${PASS} ke atas.</p>${l.wrong.length?`<details><summary>${l.wrong.length} soal salah atau kosong</summary>${l.wrong.map(w=>`<p class="mu"><b>${esc(w.q)}</b><br>Jawaban benar: ${esc(w.a)}</p>`).join('')}</details>`:''}</div>`;
+  if(x.anc[si]==null){$('t').innerHTML=h+`<div class="box">Level ${esc(ST[si][0])} terkunci. Lulus ujian ke-${SETS} di level sebelumnya dengan skor ${PASS} ke atas untuk membukanya.</div>`;return}
+  const P=pool(s).filter(q=>q.t<=ST[si][2]),now=slotIdx(),rows=[];
+  for(let k=0;k<SETS;k++){
+    const b=bestOf(x,si,k),c=x.log.filter(g=>g.st===si&&g.k===k).length,n=Math.min(25+k%6,P.length),tOk=now>=x.anc[si]+k,pb=k?bestOf(x,si,k-1):PASS,sOk=pb!==null&&pb>=PASS;
+    let st,tg;
+    if(!tOk){st='Menunggu jam: '+fmtT(x.anc[si]+k);tg='t-na'}else if(!sOk){st='Terkunci: skor ujian '+k+' belum '+PASS;tg='t-bad'}else{st=b!==null&&b>=PASS?'Lulus':'Terbuka';tg='t-ok'}
+    rows.push(`<tr><td>${k+1}</td><td>${n} soal · ${mmss(Math.min(300,Math.max(180,n*10)))}</td><td><span class="tag ${tg}">${st}</span></td><td>${b===null?'-':b}</td><td>${c}</td><td>${tOk&&sOk?`<button class="btn alt" onclick="startE(${si},${k})">${c?'Ulangi':'Kerjakan'}</button>`:''}</td></tr>`);
+  }
+  const lg=x.log.slice(-20).reverse().map(g=>`<tr><td>${new Date(g.ts).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(ST[g.st][0])} · ${g.k+1}</td><td>${g.score}</td><td>${g.score>=PASS?'Lulus':'Belum'}</td><td>${mmss(g.used)}${g.to?' (habis)':''}</td></tr>`).join('');
+  const tv=slotTime(x.anc[si]),dv=tv.getFullYear()+'-'+String(tv.getMonth()+1).padStart(2,'0')+'-'+String(tv.getDate()).padStart(2,'0');
+  clearTimeout(NT);NT=setTimeout(()=>{if(S.view===s&&S.tab==='exam'&&!S.ex[s].act)vExam()},slotTime(now+1)-Date.now()+500);
+  $('t').innerHTML=h+`<div class="box"><p class="mu">Level ${esc(ST[si][0])}: ${SETS} ujian, masing-masing 25-30 soal dengan waktu 3-5 menit, berisi ulangan ${s==='jp'?'bab':'topik'} 1-${ST[si][2]}. Ujian berikutnya terbuka tiap pukul 06.00, 12.00, dan 18.00, dan hanya bila skor ujian sebelumnya ${PASS} ke atas. Ujian yang sudah terbuka boleh dikerjakan berulang kali.</p>${P.length<10?`<p><b>Bank soal belum cukup (${P.length} soal, minimal 10). Tambah di tab Tambah data.</b></p>`:`<p class="mu">Bank soal level ini: ${P.length} soal, dipakai berulang antar ujian.</p>`}<details><summary>Jadwal mulai: ujian 1 dibuka ${fmtT(x.anc[si])}. Ubah</summary><div class="row"><input type="date" id="ad" value="${dv}"><select id="as">${SLOTS.map(h=>`<option value="${h}"${h===tv.getHours()?' selected':''}>${String(h).padStart(2,'0')}.00</option>`).join('')}</select><button class="btn alt" onclick="setAnc(${si})">Simpan jadwal mulai</button></div><p class="mu">Ujian berikutnya terbuka tiap slot setelahnya, tidak peduli kapan kamu mengerjakan. Mengubah ini tidak menghapus riwayat.</p></details><div style="overflow-x:auto"><table class="ex"><tr><th>No</th><th>Isi</th><th>Status</th><th>Terbaik</th><th>Coba</th><th></th></tr>${rows.join('')}</table></div></div><h2>Riwayat pengerjaan</h2><div class="box" style="overflow-x:auto">${lg?`<table><tr><th>Waktu</th><th>Ujian</th><th>Skor</th><th>Hasil</th><th>Durasi</th></tr>${lg}</table>`:'<p class="mu">Belum ada pengerjaan.</p>'}</div>`;
+}
+function setAnc(si){const v=$('ad').value,h=+$('as').value;if(!v)return;const [y,m,d]=v.split('-').map(Number);S.ex[S.view].anc[si]=Math.round(Date.UTC(y,m-1,d)/864e5)*3+SLOTS.indexOf(h);save();vExam()}
+function startE(si,k){
+  const s=S.view,x=S.ex[s],pb=k?bestOf(x,si,k-1):PASS;
+  if(x.anc[si]==null||slotIdx()<x.anc[si]+k||pb===null||pb<PASS)return;
+  const it=setItems(s,si,k);if(it.length<10)return;
+  const items=it.map(q=>{const o=shuf(q.o);return{q:q.q,o,a:o.indexOf(q.a),t:q.t}}),sec=Math.min(300,Math.max(180,items.length*10));
+  x.last=null;x.act={si,k,items,ans:[],i:0,sec,t0:Date.now(),end:Date.now()+sec*1000,label:SUBJ[s].stages[si][0]+' · Ujian '+(k+1)};save();showE();
+}
+function showE(){
+  const a=S.ex[S.view].act,it=a.items[a.i];
+  $('t').innerHTML=`<div class="box"><div class="mu">${esc(a.label)}</div><div class="row" style="justify-content:space-between"><span class="mu">Soal ${a.i+1} dari ${a.items.length}</span><span>Sisa waktu <b id="tm"></b></span></div><div class="bar"><i id="tb" style="width:100%;transition:none"></i></div><div class="q">${esc(it.q)}</div>${it.o.map((x,i)=>`<button class="opt" onclick="pick(${i})">${esc(x)}</button>`).join('')}<div class="row"><button class="btn alt" onclick="pick(-1)">Lewati</button></div></div>`;
+  runExam(S.view);
+}
+function runExam(s){
+  const a=S.ex[s].act;clearInterval(TM);
+  const tick=()=>{const left=Math.max(0,Math.ceil((a.end-Date.now())/1000)),m=$('tm'),b=$('tb');
+    if(m)m.textContent=mmss(left);if(b)b.style.width=Math.round(left/a.sec*100)+'%';
+    if(left<=0){clearInterval(TM);finish(s,true)}};
+  tick();TM=setInterval(tick,500);
+}
+function pick(i){const s=S.view,a=S.ex[s].act;if(!a)return;a.ans[a.i]=i;a.i++;save();if(a.i>=a.items.length)finish(s,false);else showE()}
+function finish(s,to){
+  clearInterval(TM);const x=S.ex[s],a=x.act;if(!a)return;
+  const d=S.d[s],wrong=[],prev=bestOf(x,a.si,a.k);let ok=0;
+  a.items.forEach((it,i)=>{const st=d.st[it.t]||(d.st[it.t]=[0,0]);st[1]++;if(a.ans[i]===it.a){ok++;st[0]++}else wrong.push({q:it.q,a:it.o[it.a]})});
+  const n=a.items.length,score=Math.round(ok/n*100),pass=score>=PASS,used=Math.min(a.sec,Math.round((Date.now()-a.t0)/1000)),ST=SUBJ[s].stages;
+  x.log.push({st:a.si,k:a.k,ts:Date.now(),score,ok,n,used,to:!!to});if(x.log.length>400)x.log.shift();
+  x.last={score,pass,wrong,to:!!to,label:a.label,n,ok};x.act=null;
+  if(pass&&a.k===SETS-1&&a.si<ST.length-1&&x.anc[a.si+1]==null){x.anc[a.si+1]=slotIdx()+1;S.cur[s]=a.si+1}
+  addXP(pass&&(prev===null||prev<PASS)?50:5);
+  if(S.view===s&&S.tab==='exam')subj();
+}
+function bank(){return[
+'昨日は友達に___。|会いました|会います,会って,会おう|12','田中さんは今、本を読ん___います。|で|て,だ,に|14','図書館で本を借り___ことがあります。|た|て,に,を|19','私は父___もらった時計を使っています。|に|を,の,へ|24','これは私が書い___本です。|た|て,に,を|22',
+'どうして遅れたんですか。B：電車が止まった___です。|ん|こと,もの,を|26','私は一人で漢字が___。|読めます|読みます,読んで,読もう|27','ここから富士山が___。|見えます|見ます,見せます,見て|27','音楽を聞き___、勉強します。|ながら|ので,たり,でも|28','この店は安い___、おいしいです。|し|ね,ば,と|28',
+'窓が___います。|閉まって|閉めて,閉まる,閉まり|29','かさを電車に忘れ___。|てしまいました|ておきました,てあります,てみました|29','壁に絵が掛け___あります。|て|で,た,に|30','旅行の前に、ホテルを予約し___おきます。|て|で,た,に|30','来年、日本へ行く___です。|つもり|ごろ,あと,まで|31',
+'熱がありますから、早く寝た___がいいです。|ほう|こと,もの,とき|32','明日は雨が降る___しれません。|かも|はず,つもり,よう|32','ここに車を止める___。|な|ない,ず,て|33','あの標識は「止まれ」___意味です。|という|だと,はと,でと|33','先生が言った___に、書いてください。|とおり|あと,まま,ため|34',
+'宿題が終わった___で、遊びに行きます。|あと|とおり,まま,ため|34','安けれ___、買います。|ば|て,た,も|35','日本に行く___、京都へ行きたいです。|なら|ばかり,ところ,ながら|35','日本語が話せる___になりました。|よう|ので,のに,でも|36','先生に___。|ほめられました|ほめました,ほめて,ほめさせました|37',
+'この本は多くの人に___います。|読まれて|読んで,読ませて,読めて|37','料理を作る___が好きです。|の|は,を,と|38','電車が遅れ___、遅刻しました。|て|ので,のに,ても|39','彼が来る___どうか、わかりません。|か|と,を,が|40','先生に本を___。|いただきました|くれました,あげました,やりました|41',
+'私は友達に日本語を教え___。|てあげました|てもらいました,てくれました,ていただきました|41','日本へ行く___、日本語を勉強しています。|ために|ながら,たり,でも|42','このはさみは紙を切る___使います。|のに|を,が,と|42','雨が降り___です。|そう|よう,らしい,みたい|43','友達が日本から帰っ___。|てきました|ていきました,てみました,ておきました|43',
+'この本は字が大きくて、読み___です。|やすい|にくい,すぎ,そう|44','部屋を明るく___。|します|なります,です,ある|44','もし雨が___場合は、中止します。|降った|降って,降り,降ら|45','薬を飲んだ___、まだ熱が下がりません。|のに|ので,から,ば|45','今、ご飯を食べている___です。|ところ|ばかり,はず,つもり|46',
+'この薬を飲めば、すぐ治る___です。|はず|ばかり,ごろ,まで|46','天気予報によると、明日は雪が降る___です。|そう|はず,ため,ごろ|47','あの人は日本人___ようです。|の|な,に,で|47','先生は学生に宿題を___。|させました|しました,されました,しろ|48','ちょっと休ま___いただけませんか。|せて|れて,せ,って|48',
+'社長は何時に会社に___か。|いらっしゃいます|参ります,申します,おります|49','先生は新聞を___になりました。|お読み|読み,お読む,読んで|49','私が資料を___。|お送りします|お送りになります,いらっしゃいます,おっしゃいます|50','私は田中と___。|申します|おっしゃいます,いらっしゃいます,ご覧になります|50'
+].map(r=>{const p=r.split('|');return{q:p[0],o:[p[1],...p[2].split(',')],a:0,t:+p[3]}})}
+function extras(){return{
+ jp:Qs([['A：あなたは学生ですか。B：いいえ、学生___。',['じゃありません','です','ます','でした'],1],['あれ___私の傘です。',['は','を','へ','で'],2],['ここ___教室です。',['は','を','へ','で'],3],['毎日7時___起きます。',['に','を','へ','の'],4],['電車___会社へ行きます。',['で','を','に','が'],5],['友達___映画を見ます。',['と','を','が','の'],6],['私は田中さん___花をあげました。',['に','を','と','から'],7],['この部屋はきれい___ありません。',['じゃ','くは','に','が'],8],['私は犬___好きです。',['が','を','に','で'],9],['机の上に本___あります。',['が','を','で','へ'],10],['りんごを3___ください。',['つ','人','枚','台'],11],['昨日の試験は難しく___。',['ありませんでした','ないでした','ませんでした','じゃありません'],12],['新しいかばんが___です。',['ほしい','ほしく','ほしいを','ほしで'],13],['ここに座っ___いいですか。',['ても','たら','ながら','から'],15],['ここで走っ___いけません。',['ては','ても','たら','ながら'],17],['私はピアノを___ことができます。',['弾く','弾き','弾いて','弾か'],18],['日曜日は掃除をしたり、洗濯を___します。',['したり','して','し','した'],19],['友達が私に本を___。',['くれました','あげました','もらいました','やりました'],24]]),
+ en:Qs([['He ___ coffee every morning.',['drinks','drink','drinking','has drink'],1],['Look! It ___ right now.',['is raining','rains','rained','has rained'],1],['I ___ to Bali last year.',['went','go','have gone','will go'],2],['I think it ___ rain tomorrow.',['will','did','has','was'],3],['She is ___ engineer.',['an','a','some','many'],5],['The meeting is ___ Monday.',['on','in','at','by'],6],['I have worked here ___ 2022.',['since','for','ago','from'],7],['You ___ see a doctor. You look sick.',['should','did','are','were'],8],['If it rains, I ___ stay home.',['will','would','am','had'],9],['The email ___ yesterday.',['was sent','sent','is sending','has send'],10],['The man ___ called you is my boss.',['who','which','whose','where'],11],['Please ___ off your phone.',['turn','take','put','give'],12],['I enjoy ___ English.',['studying','to study','study','studied'],16],['___ the rain, we went out.',['Despite','Although','Because','However'],17]]),
+ bi:Qs([['Data tanggal yang tersimpan sebagai teks adalah masalah pada ___',['tipe data','kunci primer','agregasi','relasi'],1],['Fungsi Excel untuk menjumlahkan dengan satu syarat adalah ___',['SUMIF','COUNTA','VLOOKUP','CONCAT'],2],['Pivot Table cocok untuk ___',['meringkas data dengan cepat','menulis query SQL','membuat relasi antar tabel','membersihkan data teks'],3],['Menghapus baris duplikat sebelum data dimuat dapat dilakukan di ___',['Power Query','Report View','Q&A','Pivot'],4],['Mengambil semua kolom dari tabel pelanggan: ___',['SELECT * FROM pelanggan','GET ALL pelanggan','SHOW pelanggan','PICK pelanggan'],5],['Klausa untuk memfilter baris sebelum pengelompokan adalah ___',['WHERE','HAVING','GROUP BY','LIMIT'],5],['Fungsi agregasi yang menghitung jumlah baris adalah ___',['COUNT','SUM','AVG','MAX'],6],['UNION digunakan untuk ___',['menggabungkan hasil dua query secara vertikal','menyambung tabel lewat kunci','menghitung rata-rata','mengurutkan data'],7],['Query di dalam query lain disebut ___',['subquery','trigger','index','alias'],8],['ROW_NUMBER termasuk jenis ___',['window function','agregasi biasa','join','filter'],9],['Model data yang umum dan rapi di Power BI berbentuk ___',['skema bintang','satu tabel besar','tabel tanpa kunci','semua relasi banyak ke banyak'],11],['Fungsi DAX untuk menjumlahkan kolom adalah ___',['SUM','COUNTROWS','DISTINCT','RELATED'],12],['Grafik yang paling cocok untuk tren dari waktu ke waktu adalah ___',['grafik garis','grafik pie','tabel','scatter'],13],['Laporan Power BI dibagikan ke rekan kerja lewat ___',['Power BI Service','Power Query','DAX Studio','Excel Add-in'],14]])}}
+function bank2(){return[
+'わたし___マリアです。|は|を,に,で|1','あの人は先生___。|です|ます,います,あります|1','それは___の本ですか。|だれ|いつ,どう,いくら|2','これは日本語で___ですか。|なん|だれ,どこ,いくつ|2','この傘は私___です。|の|を,に,で|2',
+'トイレは___ですか。|どこ|だれ,いつ,なに|3','１０００円です。A：このかばんは___ですか。|いくら|どこ,だれ,なに|3','わたしは九時から五時___働きます。|まで|に,を,で|4','きのう、十一時に___。|寝ました|寝ます,寝て,寝ない|12','誕生日は三月三日___。|です|ます,ありました,いました|5',
+'レストラン___昼ごはんを食べます。|で|を,に,へ|6','ミラーさんは私に花___くれました。|を|が,に,で|24','はさみで紙___切ります。|を|が,に,と|7','わたしは山田さん___CDをもらいました。|に|を,が,で|7','京都は静か___町です。|な|い,に,で|8',
+'昨日は天気が___。|よかったです|いいでした,いかったです,よいでした|12','東京は大阪___大きいです。|より|から,まで,と|12','日本料理の___どれが一番好きですか。|中で|から,に,を|12','わたしは英語が___。|わかります|あります,います,します|9','時間がありません___、行けません。|から|を,に,へ|9',
+'駅の近く___銀行があります。|に|を,が,で|10','机の下に猫が___。|います|あります,です,でした|10','この会社には社員が___います。|百人|百つ,百個,百枚|11','日本に二年___います。|ぐらい|ごろ,より,まで|11','夏休みは___でしたか。|どう|だれ,いくつ,なんにん|12',
+'日本へ旅行___行きます。|に|を,で,が|13','音楽を聞き___行きます。|に|を,で,が|13','のどが渇きました。冷たい___が飲みたいです。|もの|こと,ところ,とき|13','ドアを開け___ください。|て|で,た,ない|14','今、雨が降っ___います。|て|で,た,ない|14',
+'ここに入っ___いけません。|ては|ても,たら,ながら|15','私は結婚___います。|して|した,する,しに|14','大阪に___います。|住んで|住んだ,住む,住み|14','朝起き___、顔を洗います。|て|で,た,ない|16','この部屋は広くて、___です。|きれい|きれいで,きれいな,きれいに|16',
+'お金を入れ___、ボタンを押してください。|て|で,た,ない|16','図書館で大きい声で話さ___ください。|ないで|なくて,ないと,なければ|17','明日までにレポートを出さ___なりません。|なければ|なくて,ないで,ないと|17','日曜日は会社へ行か___いいです。|なくても|ないでも,なければ,ないで|17','趣味は絵を描く___です。|こと|もの,ところ,ばかり|18',
+'寝る___、歯を磨きます。|前に|後で,ながら,ても|18','休みの日は、本を読ん___、映画を見たりします。|だり|で,て,た|19','この本、おもしろ___?|い|だ,です,ます|20','社長は今日来る___言いました。|と|を,が,に|21','あそこにいる___は田中さんです。|人|こと,もの,とき|22',
+'これは母が作っ___ケーキです。|た|て,に,を|22','本を読む___、めがねをかけます。|とき|ばかり,はず,つもり|23','ボタンを押す___、お金が出ます。|と|の,を,に|23','この道をまっすぐ行く___、右に銀行があります。|と|を,に,が|23','私は友達に傘を貸し___。|てあげました|てくれました,てもらいました,ていただきました|24',
+'田中さんは私に日本語を教え___。|てくれました|てあげました,てもらいました,ておきました|24','お金が___、旅行に行きます。|あったら|あれ,あるを,ありに|25','いくら___、買いません。|安くても|安くて,安いのに,安いし|25',
+'おなかが痛い___ですが、薬がありますか。|ん|こと,もの,を|26','この店では日本語が___。|話せます|話します,話して,話そう|27','音が___。|聞こえます|聞きます,聞いて,聞こう|27','電気が___います。|ついて|つけて,つく,つき|29','財布を___しまいました。|なくして|なくなって,なくす,なくし|29',
+'今日は早く寝よう___。|と思います|を思います,が思います,に思います|31','もっと早く起き___、間に合ったのに。|れば|ると,って,て|35','この寺は１２００年前に___。|建てられました|建てました,建てて,建てさせました|37','ここでは日本語が___います。|使われて|使って,使わせて,使えて|37','財布を忘れた___に気がつきました。|の|を,と,は|38',
+'先生が私に辞書を___。|くださいました|さしあげました,いただきました,やりました|41','健康の___、毎日歩いています。|ために|のに,ので,から|42','このケーキはおいし___です。|そう|よう,らしい,みたい|43','ご飯を食べ___ました。|すぎ|やすい,にくい,そう|44','この字は小さくて、読み___です。|にくい|やすい,すぎ,そう|44',
+'母は私に野菜を___。|食べさせました|食べました,食べられました,食べさせられました|48','先生は学生に漢字を___。|書かせました|書きました,書かれました,書けました|48','お客様がお___になりました。|帰り|帰る,帰って,帰ります|49','こちらにお名前を___ください。|お書き|書き,書いて,お書く|49','はじめまして。マリア___申します。|と|を,が,に|50',
+'社長にお目に___。|かかります|いらっしゃいます,なさいます,お会いになります|50'
+].map(r=>{const p=r.split('|');return{q:p[0],o:[p[1],...p[2].split(',')],a:0,t:+p[3]}})}
+function fix(){
+  S.ex=S.ex||{};
+  KEYS.forEach(s=>{const n=SUBJ[s].stages.length;let x=S.ex[s];if(!x||!x.log)x=S.ex[s]={log:[],act:null,last:null,anc:[]};
+    for(let i=0;i<n;i++)if(x.anc[i]===undefined)x.anc[i]=null;
+    if(x.anc[0]==null)x.anc[0]=slotIdx();if(x.anc[S.cur[s]]==null)x.anc[S.cur[s]]=slotIdx()});
+  const v=S.sv||0;
+  if(v<3){const X=extras();KEYS.forEach(s=>X[s].forEach(q=>{if(!S.d[s].q.some(y=>y.q===q.q))S.d[s].q.push(q)}))}
+  if(v<4)bank().forEach(q=>{if(!S.d.jp.q.some(y=>y.q===q.q))S.d.jp.q.push(q)});
+  if(v<5)bank2().forEach(q=>{if(!S.d.jp.q.some(y=>y.q===q.q))S.d.jp.q.push(q)});
+  S.sv=5;save();
+}
+fix();if(KEYS.includes(S.view))subj();else home();
+</script>
+</body>
+</html>
