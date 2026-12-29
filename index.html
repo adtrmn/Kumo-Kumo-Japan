@@ -68,11 +68,11 @@ h1{margin:0;font-size:1.2rem}
 .ring circle{fill:none;stroke-width:5}
 .ring .tr{stroke:var(--ln)}.ring .pg{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .4s}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font:600 1.15rem "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;color:var(--ac)}
-.sw{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;margin-bottom:16px}
-.sl{display:flex;flex-direction:column;align-items:center;gap:10px}
-.home{width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--ac);display:grid;place-items:center;cursor:pointer}
+.sw{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:stretch;margin-bottom:16px}
+.sl{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.home{width:100%;height:46px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);color:var(--ac);display:grid;place-items:center;cursor:pointer}
 .home:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
-.lvt{width:92px;background:var(--sb);border-radius:12px;padding:12px 4px;text-align:center;color:var(--ac);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
+.lvt{flex:1;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--sb);border-radius:12px;padding:12px 4px;text-align:center;color:var(--ac);font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif;font-weight:600;line-height:1.15;overflow-wrap:anywhere}
 .lvt small{display:block;font:400 .78rem/1.3 "Segoe UI",system-ui,sans-serif;color:var(--mu);margin-top:4px}
 .info{border-left:4px solid var(--ac)}
 .sw .bar i,.card .bar i{background:var(--ac)}
@@ -90,9 +90,8 @@ nav button{padding:14px 16px}
 .box{padding:16px}
 .cards{grid-template-columns:1fr}
 .jp{font-size:2.6rem}
-.sw{grid-template-columns:84px 1fr;gap:10px}
-.lvt{width:84px}
-.home{width:52px;height:52px}
+.sw{grid-template-columns:92px 1fr;gap:10px}
+.home{height:50px}
 .ex td:nth-child(2),.ex th:nth-child(2),.ex td:nth-child(5),.ex th:nth-child(5){display:none}
 td,th{padding:10px 4px}
 }
@@ -166,7 +165,7 @@ const TABS=[['exam','Ujian level'],['quiz','Latihan soal'],['vocab','Kosakata'],
 function subj(){
   clearInterval(TM);const s=S.view,L=lvInfo(s),sj=SUBJ[s];hdr();
   const hint=L.pct===100&&L.next?`Semua ${L.unit} level ${L.nm} sudah dikuasai. Siap naik ke ${L.next}? Atur level di bawah.`:`Kuasai semua ${L.unit} level ${L.nm}${L.next?' untuk naik ke '+L.next:''}.`;
-  $('v').innerHTML=`<div class="s-${s}"><div class="sw"><div class="sl"><button class="home" onclick="home()" aria-label="Kembali ke dashboard" title="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button><div class="lvt" style="font-size:${L.nm.length>4?'1.2rem':'2.3rem'}">${esc(L.nm)}<small>Level</small></div></div><div class="box info"><b>${sj.nm}</b><div class="mu">Level pemahaman saat ini</div>${bar(L.pct)}<div class="mu">${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}</div><div class="mu">Ujian lulus: ${passed(s)} dari ${SUBJ[s].stages.length*SETS} (batas skor ${PASS}).</div><div class="mu">${hint}</div><label class="mu">Atur level: <select onchange="setLv('${s}',+this.value)">${sj.stages.map((x,i)=>`<option value="${i}"${i===S.cur[s]?' selected':''}>${x[0]}</option>`).join('')}</select></label></div></div><nav>${TABS.map(x=>`<button class="${x[0]===S.tab?'on':''}" onclick="go('${x[0]}')">${x[0]==='vocab'?sj.vl:x[1]}</button>`).join('')}</nav><div id="t"></div></div>`;
+  $('v').innerHTML=`<div class="s-${s}"><div class="sw"><div class="sl"><button class="home" onclick="home()" aria-label="Kembali ke dashboard" title="Dashboard"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button><div class="lvt" style="font-size:${L.nm.length>4?'1.5rem':'3.2rem'}">${esc(L.nm)}<small>Level</small></div></div><div class="box info"><b>${sj.nm}</b><div class="mu">Level pemahaman saat ini</div>${bar(L.pct)}<div class="mu">${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}</div><div class="mu">Ujian lulus: ${passed(s)} dari ${SUBJ[s].stages.length*SETS} (batas skor ${PASS}).</div><div class="mu">${hint}</div><label class="mu">Atur level: <select onchange="setLv('${s}',+this.value)">${sj.stages.map((x,i)=>`<option value="${i}"${i===S.cur[s]?' selected':''}>${x[0]}</option>`).join('')}</select></label></div></div><nav>${TABS.map(x=>`<button class="${x[0]===S.tab?'on':''}" onclick="go('${x[0]}')">${x[0]==='vocab'?sj.vl:x[1]}</button>`).join('')}</nav><div id="t"></div></div>`;
   ({exam:vExam,quiz:vQuiz,vocab:vVocab,prog:vProg,data:vData})[S.tab]();
 }
 const topSel=(id)=>{const s=S.view;return`<select id="${id}"><option value="0">Semua topik</option>${Array.from({length:SUBJ[s].N},(_,i)=>`<option value="${i+1}">${esc(s==='jp'?'Bab '+(i+1):(i+1)+'. '+SUBJ[s].lab(i+1))}</option>`).join('')}</select>`};
@@ -265,11 +264,52 @@ function vProg(){
 }
 
 /* Tambah data */
+function parseBatch(tx){
+  const ok=[],err=[];let s=null,k=null;
+  tx.split('\n').forEach((raw,i)=>{
+    const l=raw.trim(),n=i+1;if(!l||l[0]==='#')return;
+    const h=l.match(/^@(\w+)\s+(kartu|soal)$/i);
+    if(h){s=h[1].toLowerCase();k=h[2].toLowerCase();if(!SUBJ[s]){err.push('Baris '+n+': materi "'+h[1]+'" tidak dikenal (pakai jp, en, atau bi)');s=null}return}
+    if(!s||!k){err.push('Baris '+n+': belum ada header, misalnya @en kartu');return}
+    const p=l.split('|').map(x=>x.trim()),N=SUBJ[s].N;
+    if(k==='kartu'){const t=+p[3];
+      if(p.length<4||!p[0]||!p[2]||!(t>=1&&t<=N))err.push('Baris '+n+': kartu salah, format depan|bacaan|arti|topik 1-'+N);
+      else ok.push({s,k,o:{f:p[0],r:p[1],m:p[2],t,box:0,due:0}})}
+    else{const o=(p[1]||'').split(';').map(x=>x.trim()).filter(Boolean),a=+p[2]-1,t=+p[3];
+      if(!p[0]||o.length<2||new Set(o).size!==o.length||!(a>=0&&a<o.length)||!(t>=1&&t<=N))err.push('Baris '+n+': soal salah, format soal|opsi1;opsi2|nomor jawaban benar|topik 1-'+N);
+      else ok.push({s,k,o:{q:p[0],o,a,t}})}
+  });
+  return{ok,err};
+}
+function batchRun(dry){
+  const r=parseBatch($('ib').value),add={},seen=new Set();let n=0,dup=0;
+  r.ok.forEach(x=>{const d=S.d[x.s],key=x.s+'|'+x.k+'|'+(x.k==='kartu'?x.o.f+'|'+x.o.r:x.o.q);
+    const ex=seen.has(key)||(x.k==='kartu'?d.v.some(y=>y.f===x.o.f&&y.r===x.o.r):d.q.some(y=>y.q===x.o.q));
+    if(ex){dup++;return}seen.add(key);
+    if(!dry)(x.k==='kartu'?d.v:d.q).push(x.o);
+    const g=x.s+' '+x.k;add[g]=(add[g]||0)+1;n++});
+  if(!dry)save();
+  const det=Object.entries(add).map(([a,b])=>a+' '+b).join(', ')||'-';
+  $('bm').innerHTML=`<p><b>${dry?'Hasil pemeriksaan':'Impor selesai'}:</b> ${n} item ${dry?'siap diimpor':'ditambahkan'} (${esc(det)}), ${dup} duplikat dilewati, ${r.err.length} baris salah.</p>${r.err.length?'<ul>'+r.err.slice(0,20).map(e=>'<li>'+esc(e)+'</li>').join('')+(r.err.length>20?'<li>dan '+(r.err.length-20)+' lainnya</li>':'')+'</ul>':''}`;
+}
+function batchFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{$('ib').value=r.result;$('bm').textContent='File dimuat. Klik Periksa atau Impor.'};r.readAsText(f)}
+const batchBox=()=>`<div class="box" style="margin-top:16px"><b>Impor batch</b><p class="mu">Tempel teks dari Coach, atau pilih file .txt. Satu blok boleh berisi banyak materi dan jenis sekaligus.</p><textarea id="ib" style="min-height:160px" placeholder="@en kartu\ndeadline||tenggat|18\n@en soal\nShe ___ to work.|goes;go;going;went|1|1"></textarea><div class="row"><button class="btn alt" onclick="batchRun(true)">Periksa</button><button class="btn" onclick="batchRun(false)">Impor</button><label class="btn alt" style="display:inline-block;cursor:pointer">Pilih file<input type="file" accept=".txt,.csv,.md,text/plain" hidden onchange="batchFile(this.files[0])"></label></div><div id="bm" class="mu" role="status"></div><details><summary>Format impor</summary><pre style="white-space:pre-wrap;font-size:.85rem;background:var(--bg);padding:10px;border-radius:6px;overflow-x:auto">@jp kartu
+会議|かいぎ|rapat|14
+@en kartu
+deadline||tenggat|18
+@bi soal
+Klausa filter agregasi ___|HAVING;WHERE;LIMIT;TOP|1|6
+
+@materi jenis  = header (materi: jp, en, bi; jenis: kartu atau soal)
+kartu = depan|bacaan (boleh kosong)|arti|topik
+soal  = soal|opsi1;opsi2;...|nomor jawaban benar|topik
+topik = bab (jp 1-50), en 1-18, bi 1-16
+Baris diawali # diabaikan. Duplikat dilewati.</pre></details></div>`;
 function vData(){
   const s=S.view,sj=SUBJ[s],ex=s==='jp'?['会議|かいぎ|rapat|14','私は学生___。|です;ます;でした;だ|1|1']:s==='en'?['deadline||tenggat|18','She ___ to work.|goes;go;going;went|1|1']:['JOIN||Menggabungkan tabel|7','Klausa filter agregasi ___|HAVING;WHERE;LIMIT;TOP|1|6'];
   $('t').innerHTML=`<div class="box"><b>Tambah kartu</b><p class="mu">Satu baris satu kartu: depan | bacaan (boleh kosong) | arti | nomor topik</p><textarea id="iv" placeholder="${esc(ex[0])}"></textarea><div class="row"><button class="btn" onclick="addV()">Tambah kartu</button></div>
   <hr style="border:0;border-top:1px solid var(--ln);margin:20px 0"><b>Tambah soal</b><p class="mu">Satu baris satu soal: soal | opsi1;opsi2;opsi3;opsi4 | nomor jawaban benar | nomor topik. Tulis ___ untuk bagian kosong.</p><textarea id="iq" placeholder="${esc(ex[1])}"></textarea><div class="row"><button class="btn" onclick="addQ()">Tambah soal</button></div><p id="msg" class="mu" role="status"></p>
-  ${s==='jp'?`<p class="mu">Nomor topik = nomor bab (1 sampai ${sj.N}).</p>`:`<details><summary>Daftar nomor topik</summary><p class="mu">${sj.T.map((x,i)=>(i+1)+' = '+esc(x)).join('<br>')}</p></details>`}</div>`;
+  ${s==='jp'?`<p class="mu">Nomor topik = nomor bab (1 sampai ${sj.N}).</p>`:`<details><summary>Daftar nomor topik</summary><p class="mu">${sj.T.map((x,i)=>(i+1)+' = '+esc(x)).join('<br>')}</p></details>`}</div>${batchBox()}`;
 }
 const lines=id=>$(id).value.split('\n').map(l=>l.trim()).filter(Boolean);
 function addV(){const d=S.d[S.view],N=SUBJ[S.view].N;let n=0;
