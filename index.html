@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Belajar 2027 (HP)</title>
 <meta name="theme-color" content="#23395d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#eef1f4;--sf:#fff;--tx:#1d2733;--mu:#5d6b7a;--ln:#d5dce3;--ac:#23395d;--ac2:#fff;--ok:#2f7d5b;--okb:#e1f2ea;--bad:#b3402f;--badb:#f8e4e0;--mid:#f1ead2}
 @media(prefers-color-scheme:dark){:root{--bg:#141a22;--sf:#1d2631;--tx:#e6ebf1;--mu:#93a1b1;--ln:#2f3b49;--ac:#8fb0e6;--ac2:#10161e;--ok:#6cc79d;--okb:#17332a;--bad:#ef8a78;--badb:#3a201c;--mid:#3a3420}}
@@ -489,7 +487,7 @@ function renderSync(){
   const web=/^https?:/.test(location.protocol),ok=!!window.FB,u=ok&&FB.user;
   if(!web){a.textContent='Sinkron hanya aktif dari alamat web (https), bukan dari file lokal.';b.innerHTML='';return}
   if(!ok){a.textContent='Layanan sinkron belum termuat. Butuh internet, lalu muat ulang halaman.';b.innerHTML='';return}
-  if(!u){a.textContent=SST||'Masuk dengan Google agar progres sama di HP dan laptop.';b.innerHTML='<button class="btn" onclick="fbLogin()">Masuk dengan Google</button>';return}
+  if(!u){const sa=!!((typeof navigator!=='undefined'&&navigator.standalone)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));a.textContent=SST||('Masuk dengan Google agar progres sama di HP dan laptop.'+(sa?' Kamu membuka dari ikon layar utama. Penyimpanan ikon ini bisa terpisah dari browser, jadi login perlu diulang di sini. Kalau login gagal, buka alamat webnya lewat Safari atau Chrome biasa.':''));b.innerHTML='<button class="btn" onclick="fbLogin()">Masuk dengan Google</button>';return}
   a.textContent='Masuk sebagai '+(u.email||u.uid)+'. '+(SST||(S.sy.dirty?'Ada perubahan belum terkirim.':'Tersinkron.'));
   b.innerHTML='<button class="btn alt" onclick="syncNow(true)">Sinkron sekarang</button><button class="btn alt" onclick="FB.logout()">Keluar</button>';
 }
