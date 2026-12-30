@@ -145,7 +145,7 @@ function seed(){return{d:{
 function migrate(s){try{const o=JSON.parse(localStorage.getItem('nihongo-coach-v1'));if(o&&o.vocab){s.d.jp={v:o.vocab.map(x=>({f:x.jp,r:x.rd,m:x.ar,t:x.bab,box:x.box,due:x.due})),q:o.qs.map(x=>({q:x.q,o:x.o,a:x.a,t:x.bab})),st:o.st||{}};s.xp=o.xp||0;s.days=o.days||[]}}catch(e){}return s}
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&r.d&&r.d.bi)return r}catch(e){}return migrate(seed())}
 let S=load();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){markDirty();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
 /* XP dan streak */
 const dayKey=k=>{const d=new Date(Date.now()-k*864e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -174,7 +174,7 @@ function lvInfo(s){
 
 /* Navigasi */
 function home(){clearInterval(TM);S.view='home';save();hdr();
-  $('v').innerHTML=`<h2>Pilih materi</h2><div class="cards">${KEYS.map(s=>{const L=lvInfo(s);return`<button class="card s-${s}" onclick="openS('${s}')"><div class="nm">${SUBJ[s].nm}</div><div class="mu">Level pemahaman saat ini</div><div class="big">${esc(L.nm)}</div>${bar(L.pct)}<div class="mu">${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}</div></button>`}).join('')}</div><h2>Cadangan data</h2><div class="box"><p class="mu">Progres tersimpan hanya di perangkat ini. Unduh cadangan di satu perangkat, lalu pulihkan di perangkat lain. Jadwal ujian ikut terbawa.</p><div class="row"><button class="btn alt" onclick="expData()">Unduh cadangan</button><label class="btn alt" style="display:inline-block;cursor:pointer">Pulihkan dari file<input type="file" accept=".json,application/json" hidden onchange="impData(this.files[0])"></label></div><p class="mu" id="bk" role="status"></p></div>`}
+  $('v').innerHTML=`<h2>Pilih materi</h2><div class="cards">${KEYS.map(s=>{const L=lvInfo(s);return`<button class="card s-${s}" onclick="openS('${s}')"><div class="nm">${SUBJ[s].nm}</div><div class="mu">Level pemahaman saat ini</div><div class="big">${esc(L.nm)}</div>${bar(L.pct)}<div class="mu">${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}</div></button>`}).join('')}</div>${syncBox()}<h2>Cadangan data</h2><div class="box"><p class="mu">Progres tersimpan hanya di perangkat ini. Unduh cadangan di satu perangkat, lalu pulihkan di perangkat lain. Jadwal ujian ikut terbawa.</p><div class="row"><button class="btn alt" onclick="expData()">Unduh cadangan</button><label class="btn alt" style="display:inline-block;cursor:pointer">Pulihkan dari file<input type="file" accept=".json,application/json" hidden onchange="impData(this.files[0])"></label></div><p class="mu" id="bk" role="status"></p></div>`;renderSync()}
 function expData(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='belajar-cadangan-'+dayKey(0)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('bk').textContent='Cadangan diunduh.'}
 function impData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.d||!o.d.jp||!o.ex)throw 0;if(!confirm('Timpa semua data di perangkat ini dengan cadangan?'))return;S=o;save();location.reload()}catch(e){$('bk').textContent='File cadangan tidak valid.'}};r.readAsText(f)}
 function openS(s){S.view=s;S.tab='exam';save();subj()}
@@ -476,8 +476,56 @@ function vocab2(){return[
 '貼る|はる|menempel|30','飾る|かざる|menghias|30','並べる|ならべる|menyusun|30','続ける|つづける|melanjutkan|31','運動|うんどう|olahraga|32','健康|けんこう|kesehatan|32','逃げる|にげる|melarikan diri|33',
 '頂く|いただく|menerima (rendah hati)|41','下さる|くださる|memberi (hormat)|41','召し上がる|めしあがる|makan / minum (hormat)|49','参る|まいる|pergi / datang (rendah hati)|50','申す|もうす|berkata (rendah hati)|50'
 ].map(r=>{const p=r.split('|');return{f:p[0],r:p[1],m:p[2],t:+p[3],box:0,due:0}})}
+let SST='',SYNCING=false,PT=null;
+function snap(){const ex={};KEYS.forEach(s=>{const x=S.ex[s];ex[s]={log:x.log,anc:x.anc}});return{xp:S.xp||0,days:S.days||[],cur:S.cur,ex,d:S.d}}
+function hashStr(t){let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return h+':'+t.length}
+function markDirty(){if(!S.ex||!S.sy)return;const h=hashStr(JSON.stringify(snap()));if(h!==S.sy.h){S.sy.h=h;S.sy.dirty=true;pushLater()}}
+function pushLater(){clearTimeout(PT);if(window.FB&&FB.user)PT=setTimeout(()=>syncNow(false),4000)}
+const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+const setSt=m=>{SST=m;renderSync()};
+const syncBox=()=>`<h2>Akun dan sinkron</h2><div class="box"><p class="mu" id="sst"></p><div class="row" id="sbt"></div></div>`;
+function renderSync(){
+  const a=$('sst'),b=$('sbt');if(!a||!b)return;
+  const web=/^https?:/.test(location.protocol),ok=!!window.FB,u=ok&&FB.user;
+  if(!web){a.textContent='Sinkron hanya aktif dari alamat web (https), bukan dari file lokal.';b.innerHTML='';return}
+  if(!ok){a.textContent='Layanan sinkron belum termuat. Butuh internet, lalu muat ulang halaman.';b.innerHTML='';return}
+  if(!u){a.textContent=SST||'Masuk dengan Google agar progres sama di HP dan laptop.';b.innerHTML='<button class="btn" onclick="fbLogin()">Masuk dengan Google</button>';return}
+  a.textContent='Masuk sebagai '+(u.email||u.uid)+'. '+(SST||(S.sy.dirty?'Ada perubahan belum terkirim.':'Tersinkron.'));
+  b.innerHTML='<button class="btn alt" onclick="syncNow(true)">Sinkron sekarang</button><button class="btn alt" onclick="FB.logout()">Keluar</button>';
+}
+async function fbLogin(){try{SST='';await FB.login()}catch(e){const c=e.code||'';setSt(c==='auth/unauthorized-domain'?'Domain belum diizinkan: tambahkan adtrmn.github.io di Authentication, Settings, Authorized domains.':c==='auth/operation-not-allowed'?'Login Google belum diaktifkan di Authentication, Sign-in method.':(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')?'Login dibatalkan.':'Login gagal: '+(c||e.message))}}
+function onAuth(u){SST='';renderSync();if(u)syncNow(false)}
+async function pushTo(u,rev){
+  const sn=JSON.parse(JSON.stringify(snap())),mt={rev:rev+1,ts:Date.now(),xp:sn.xp,days:sn.days,cur:sn.cur,ex:sn.ex};
+  await FB.push(u,mt,sn.d);
+  S.sy.uid=u;S.sy.base=rev+1;S.sy.h=hashStr(JSON.stringify(snap()));S.sy.dirty=false;save();
+}
+function applyRemote(r,u){
+  try{localStorage.setItem('belajar-v2-sebelum-sinkron',JSON.stringify(S))}catch(e){}
+  const keep={};KEYS.forEach(s=>keep[s]={act:S.ex[s].act,v:S.ex[s].v,dk:S.ex[s].dk});
+  const mt=r.meta;S.xp=mt.xp||0;S.days=mt.days||[];S.cur=mt.cur||S.cur;
+  KEYS.forEach(s=>{if(r[s])S.d[s]={v:r[s].v||[],q:r[s].q||[],st:r[s].st||{}};S.ex[s]=Object.assign({log:[],anc:[],act:null,last:null},mt.ex&&mt.ex[s],keep[s])});
+  S.sy.uid=u;S.sy.base=mt.rev;fix();S.sy.h=hashStr(JSON.stringify(snap()));S.sy.dirty=false;save();hdr();
+  if(S.view==='home')home();
+}
+async function syncNow(manual){
+  if(SYNCING||!window.FB||!FB.user)return;SYNCING=true;const u=FB.user.uid,sy=S.sy;
+  try{
+    if(manual)setSt('Menyinkronkan...');
+    const m=await FB.meta(u);
+    if(!m){await pushTo(u,0);setSt('Tersinkron '+jam());return}
+    const fresh=!S.xp&&!KEYS.some(s=>S.ex[s].log.length);let pull=false;
+    if(sy.uid!==u)pull=fresh||confirm('Data di perangkat ini berbeda dengan data akun.\nOK = pakai data akun (data perangkat ini dicadangkan otomatis).\nBatal = timpa data akun dengan data perangkat ini.');
+    else if(m.rev>sy.base)pull=!sy.dirty||confirm('Data akun lebih baru, tapi perangkat ini juga punya perubahan yang belum terkirim.\nOK = pakai data akun.\nBatal = timpa data akun dengan data perangkat ini.');
+    if(pull)applyRemote(await FB.pull(u),u);
+    else if(sy.dirty||sy.uid!==u||m.rev!==sy.base)await pushTo(u,m.rev);
+    setSt('Tersinkron '+jam());
+  }catch(e){setSt('Sinkron gagal: '+(e.code||e.message))}
+  finally{SYNCING=false}
+}
+if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncNow(false)});
 function fix(){
-  S.ex=S.ex||{};
+  S.ex=S.ex||{};S.sy=S.sy||{uid:null,base:0,dirty:false,h:''};
   KEYS.forEach(s=>{const n=SUBJ[s].stages.length;let x=S.ex[s];if(!x||!x.log)x=S.ex[s]={log:[],act:null,last:null,anc:[]};
     for(let i=0;i<n;i++)if(x.anc[i]===undefined)x.anc[i]=null;
     if(x.anc[0]==null)x.anc[0]=slotIdx();if(x.anc[S.cur[s]]==null)x.anc[S.cur[s]]=slotIdx()});
@@ -489,6 +537,23 @@ function fix(){
   S.sv=6;save();
 }
 fix();if(KEYS.includes(S.view))subj();else home();
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,doc,getDoc,writeBatch}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+try{
+const app=initializeApp({apiKey:"AIzaSyAaL3Op78GuL77Zpq3sNGAiHBvuUQXSBc8",authDomain:"kumo-kumo-japan.firebaseapp.com",projectId:"kumo-kumo-japan",storageBucket:"kumo-kumo-japan.firebasestorage.app",messagingSenderId:"910458906768",appId:"1:910458906768:web:1fa7bc6b4a90ce4cc05015"});
+const auth=getAuth(app),db=getFirestore(app),P=(u,k)=>doc(db,"users",u,"state",k);
+window.FB={user:null,
+ login:()=>signInWithPopup(auth,new GoogleAuthProvider()),
+ logout:()=>signOut(auth),
+ meta:async u=>{const s=await getDoc(P(u,"meta"));return s.exists()?s.data():null},
+ pull:async u=>{const m=await getDoc(P(u,"meta"));if(!m.exists())return null;const r={meta:m.data()};for(const k of["jp","en","bi"]){const s=await getDoc(P(u,k));if(s.exists())r[k]=s.data()}return r},
+ push:async(u,meta,subs)=>{const b=writeBatch(db);b.set(P(u,"meta"),meta);for(const k in subs)b.set(P(u,k),subs[k]);await b.commit()}};
+onAuthStateChanged(auth,u=>{FB.user=u;window.onAuth&&window.onAuth(u)});
+window.renderSync&&window.renderSync();
+}catch(e){console.error(e)}
 </script>
 </body>
 </html>
