@@ -97,6 +97,10 @@ h1{margin:0;font-size:1.2rem}
 .hm{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--sf);color:var(--ac);display:grid;place-items:center;cursor:pointer;flex:none}
 .hm[hidden]{display:none}
 .hm:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+.mbt{display:flex;gap:8px}.mbt .btn{padding:10px 12px}
+.mast{background:var(--sb);color:var(--ac);border-radius:10px;padding:6px 10px;text-align:center;line-height:1.2;flex:none}
+.mast b{display:block;font-size:1.1rem}.mast span{font-size:.7rem;color:var(--mu)}
 @media(max-width:700px){
 html{-webkit-text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-size:17px}
@@ -164,25 +168,30 @@ function stat(s,t){
   let k='na';if(qp!==null||vp!==null)k=((qp!==null&&qp<.7)||(vp!==null&&vp<.5))?'bad':'ok';
   return{a,vs,vm,k};
 }
+const allPassed=(s,si)=>{const x=S.ex[s];for(let k=0;k<SETS;k++){const b=bestOf(x,si,k);if(b===null||b<PASS)return false}return true};
+const lockedStage=(s,i)=>i>0&&!allPassed(s,i-1);
 function lvInfo(s){
-  const st=SUBJ[s].stages,i=Math.min(S.cur[s],st.length-1),[nm,a,b]=st[i];let ok=0,bad=0;
-  for(let t=a;t<=b;t++){const k=stat(s,t).k;if(k==='ok')ok++;if(k==='bad')bad++}
-  const n=b-a+1;return{nm,ok,bad,n,pct:Math.round(ok/n*100),next:st[i+1]?st[i+1][0]:null,unit:s==='jp'?'bab':'topik'};
+  const st=SUBJ[s].stages,i=Math.min(S.cur[s],st.length-1),[nm,a,b]=st[i],x=S.ex[s];
+  let ep=0;for(let k=0;k<SETS;k++){const q=bestOf(x,i,k);if(q!==null&&q>=PASS)ep++}
+  const cs=S.d[s].v.filter(c=>c.t>=a&&c.t<=b),vm=cs.filter(c=>(c.ok||0)>=MAST).length,vt=cs.length;
+  const e=ep/SETS*100,v=vt?vm/vt*100:e;
+  return{nm,ep,vm,vt,pct:Math.floor((e+v)/2),next:st[i+1]?st[i+1][0]:null,unit:s==='jp'?'bab':'topik'};
 }
+
 
 /* Navigasi */
 function home(){clearInterval(TM);S.view='home';save();hdr();
-  $('v').innerHTML=`<h2>Pilih materi</h2><div class="cards">${KEYS.map(s=>{const L=lvInfo(s);return`<button class="card s-${s}" onclick="openS('${s}')"><div class="nm">${SUBJ[s].nm}</div><div class="mu">Level pemahaman saat ini</div><div class="big">${esc(L.nm)}</div>${bar(L.pct)}<div class="mu">${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}</div></button>`}).join('')}</div>${syncBox()}<h2>Cadangan data</h2><div class="box"><p class="mu">Progres tersimpan hanya di perangkat ini. Unduh cadangan di satu perangkat, lalu pulihkan di perangkat lain. Jadwal ujian ikut terbawa.</p><div class="row"><button class="btn alt" onclick="expData()">Unduh cadangan</button><label class="btn alt" style="display:inline-block;cursor:pointer">Pulihkan dari file<input type="file" accept=".json,application/json" hidden onchange="impData(this.files[0])"></label></div><p class="mu" id="bk" role="status"></p></div>`;renderSync()}
+  $('v').innerHTML=`<h2>Pilih materi</h2><div class="cards">${KEYS.map(s=>{const L=lvInfo(s);return`<button class="card s-${s}" onclick="openS('${s}')"><div class="nm">${SUBJ[s].nm}</div><div class="mu">Level pemahaman saat ini</div><div class="big">${esc(L.nm)}</div>${bar(L.pct)}<div class="mu">Soal ${L.ep}/${SETS}${L.vt?` · Kotoba ${L.vm}/${L.vt}`:''}</div></button>`}).join('')}</div>${syncBox()}<h2>Cadangan data</h2><div class="box"><p class="mu">Progres tersimpan hanya di perangkat ini. Unduh cadangan di satu perangkat, lalu pulihkan di perangkat lain. Jadwal ujian ikut terbawa.</p><div class="row"><button class="btn alt" onclick="expData()">Unduh cadangan</button><label class="btn alt" style="display:inline-block;cursor:pointer">Pulihkan dari file<input type="file" accept=".json,application/json" hidden onchange="impData(this.files[0])"></label></div><p class="mu" id="bk" role="status"></p></div>`;renderSync()}
 function expData(){const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='belajar-cadangan-'+dayKey(0)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);$('bk').textContent='Cadangan diunduh.'}
 function impData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o.d||!o.d.jp||!o.ex)throw 0;if(!confirm('Timpa semua data di perangkat ini dengan cadangan?'))return;S=o;save();location.reload()}catch(e){$('bk').textContent='File cadangan tidak valid.'}};r.readAsText(f)}
 function openS(s){S.view=s;S.tab='exam';save();subj()}
 function go(t){S.tab=t;save();subj()}
-const TABS=[['exam','Ujian level'],['quiz','Latihan soal'],['vocab','Kosakata'],['prog','Progres'],['data','Tambah data']];
+const TABS=[['exam','Ujian level'],['quiz','Latihan soal'],['vocab','Kosakata'],['data','Tambah data']];
 function subj(){
   clearInterval(TM);const s=S.view,L=lvInfo(s),sj=SUBJ[s];hdr();
   const hint=L.pct===100&&L.next?`Semua ${L.unit} level ${L.nm} sudah dikuasai. Siap naik ke ${L.next}? Atur level di bawah.`:`Kuasai semua ${L.unit} level ${L.nm}${L.next?' untuk naik ke '+L.next:''}.`;
-  $('v').innerHTML=`<div class="s-${s}"><div class="hd"><div class="lvr" role="img" aria-label="Level ${esc(L.nm)}, ${L.pct} persen dikuasai"><svg viewBox="0 0 84 84"><rect x="2.5" y="2.5" width="79" height="79" rx="18"/>${L.pct?`<rect class="pg" x="2.5" y="2.5" width="79" height="79" rx="18" pathLength="100" stroke-dasharray="${L.pct} 100"/>`:''}</svg><div class="lvn" style="font-size:${L.nm.length>4?'1.05rem':'1.9rem'}">${esc(L.nm)}<small>${L.pct}%</small></div></div><div class="hi"><b>${sj.nm}</b>${L.ok} dari ${L.n} ${L.unit} dikuasai${L.bad?` · ${L.bad} perlu diulang`:''}${L.pct===100&&L.next?` · siap naik ke ${esc(L.next)}`:''}<br>Ujian lulus: ${passed(s)} dari ${SUBJ[s].stages.length*SETS}<br><label>Level: <select onchange="setLv('${s}',+this.value)">${sj.stages.map((x,i)=>`<option value="${i}"${i===S.cur[s]?' selected':''}>${x[0]}</option>`).join('')}</select></label></div></div><nav>${TABS.map(x=>`<button class="${x[0]===S.tab?'on':''}" onclick="go('${x[0]}')">${x[0]==='vocab'?sj.vl:x[1]}</button>`).join('')}</nav><div id="t"></div></div>`;
-  ({exam:vExam,quiz:vQuiz,vocab:vVocab,prog:vProg,data:vData})[S.tab]();
+  $('v').innerHTML=`<div class="s-${s}"><div class="hd"><div class="lvr" role="img" aria-label="Level ${esc(L.nm)}, ${L.pct} persen dikuasai"><svg viewBox="0 0 84 84"><rect x="2.5" y="2.5" width="79" height="79" rx="18"/>${L.pct?`<rect class="pg" x="2.5" y="2.5" width="79" height="79" rx="18" pathLength="100" stroke-dasharray="${L.pct} 100"/>`:''}</svg><div class="lvn" style="font-size:${L.nm.length>4?'1.05rem':'1.9rem'}">${esc(L.nm)}<small>${L.pct}%</small></div></div><div class="hi"><b>${sj.nm}</b>Soal lulus ${L.ep}/${SETS}${L.vt?` · Kotoba ${L.vm}/${L.vt}`:''}${L.pct===100&&L.next?` · siap naik ke ${esc(L.next)}`:''}<br><label>Level: <select onchange="setLv('${s}',+this.value)">${sj.stages.map((x,i)=>`<option value="${i}"${i===S.cur[s]?' selected':''}${lockedStage(s,i)?' disabled':''}>${x[0]}${lockedStage(s,i)?' (terkunci)':''}</option>`).join('')}</select></label></div></div><nav>${TABS.map(x=>`<button class="${x[0]===S.tab?'on':''}" onclick="go('${x[0]}')">${x[0]==='vocab'?sj.vl:x[1]}</button>`).join('')}</nav><div id="t"></div></div>`;
+  ({exam:vExam,quiz:vQuiz,vocab:vVocab,data:vData})[S.tab]();
 }
 const topSel=(id)=>{const s=S.view;return`<select id="${id}"><option value="0">Semua topik</option>${Array.from({length:SUBJ[s].N},(_,i)=>`<option value="${i+1}">${esc(s==='jp'?'Bab '+(i+1):(i+1)+'. '+SUBJ[s].lab(i+1))}</option>`).join('')}</select>`};
 
@@ -199,7 +208,7 @@ function startQ(){
 function showQ(){
   const q=Q.list[Q.i],sj=SUBJ[S.view];
   if(!q){const p=Math.round(Q.ok/Q.list.length*100);
-    $('t').innerHTML=`<div class="box"><div class="q">Skor ${Q.ok} / ${Q.list.length} (${p}%)</div><p class="mu">${p>=70?'Bagus. Lanjutkan ke topik berikutnya.':'Topik yang salah akan ditandai Perlu diulang di tab Progres.'}</p><div class="row"><button class="btn" onclick="go('quiz')">Latihan lagi</button><button class="btn alt" onclick="go('prog')">Lihat progres</button></div></div>`;hdr();return}
+    $('t').innerHTML=`<div class="box"><div class="q">Skor ${Q.ok} / ${Q.list.length} (${p}%)</div><p class="mu">${p>=70?'Bagus. Lanjutkan ke topik berikutnya.':'Ulangi latihan untuk memperkuat materi yang masih salah.'}</p><div class="row"><button class="btn" onclick="go('quiz')">Latihan lagi</button><button class="btn alt" onclick="go('exam')">Ke ujian</button></div></div>`;hdr();return}
   const idx=q.o.map((_,i)=>i).sort(()=>Math.random()-.5);
   $('t').innerHTML=`<div class="box"><div class="mu">Soal ${Q.i+1} dari ${Q.list.length} · ${esc(S.view==='jp'?'Bab '+q.t:sj.lab(q.t))}</div><div class="q">${esc(q.q)}</div>${idx.map(i=>`<button class="opt" data-i="${i}">${esc(q.o[i])}</button>`).join('')}<div id="fb"></div></div>`;
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>ans(b,q));
@@ -215,10 +224,11 @@ function ans(btn,q){
 
 /* Kosakata */
 const DAYS=[0,1,3,7,14];let C=null,flip=false;
-let VM='card',LT=null;
+let VM='card',LT=null,FC=null,LTI=null;
+const LTN=15,LTCD=600000,MAST=7;
 const vb=()=>S.view==='jp'?qLim().b:999;
 const FL=s=>s==='jp'?{f:'Kanji',r:'Furigana',m:'Arti'}:{f:SUBJ[s].vl,m:'Arti'};
-function modeBar(){return`<div class="row"><button class="btn${VM==='card'?'':' alt'}" onclick="VM='card';vVocab()">Flashcard</button><button class="btn${VM==='test'?'':' alt'}" onclick="VM='test';LT=null;vVocab()">Learn test</button></div>`}
+function modeBar(){const L=lvInfo(S.view);return`<div class="mrow"><div class="mbt"><button class="btn${VM==='card'?'':' alt'}" onclick="VM='card';vVocab()">Flashcard</button><button class="btn${VM==='test'?'':' alt'}" onclick="VM='test';LT=null;vVocab()">Learn test</button></div><div class="mast" title="Dikuasai bila dijawab benar ${MAST} kali di Learn test"><b>${L.vm}/${L.vt}</b><span>kotoba dikuasai</span></div></div>`}
 function mkL(c,v,s){
   const lb=FL(s),fs=['f','r','m'].filter(k=>c[k]&&k in lb&&(k!=='r'||c.r!==c.f)),pr=[];
   fs.forEach(a=>fs.forEach(b=>{if(a!==b)pr.push([a,b])}));
@@ -231,8 +241,10 @@ function mkL(c,v,s){
   return null;
 }
 function startL(){
-  const s=S.view,v=S.d[s].v.filter(x=>x.t<=vb()),list=[];
-  for(const c of shuf(v)){if(list.length>=10)break;const q=mkL(c,v,s);if(q)list.push(q)}
+  const s=S.view,w=((S.lt&&S.lt[s])||0)+LTCD-Date.now();if(w>0){vLearn();return}
+  const v=S.d[s].v.filter(x=>x.t<=vb()),list=[];
+  const un=shuf(v.filter(x=>(x.ok||0)<MAST)),ma=shuf(v.filter(x=>(x.ok||0)>=MAST));
+  for(const c of [...un,...ma]){if(list.length>=LTN)break;const q=mkL(c,v,s);if(q)list.push(q)}
   if(list.length<4){LT=null;$('t').innerHTML=modeBar()+'<div class="box">Kartu belum cukup untuk membuat soal. Tambah kartu di tab Tambah data.</div>';return}
   LT={list,i:0,ok:0,wrong:[]};showL();
 }
@@ -241,7 +253,10 @@ function vLearn(){
   if(LT&&LT.i<LT.list.length){showL();return}
   let r='';
   if(LT)r=`<div class="box" style="margin-bottom:16px"><div class="q">Skor ${LT.ok} / ${LT.list.length}</div>${LT.wrong.length?`<details open><summary>${LT.wrong.length} kartu yang salah</summary>${LT.wrong.map(w=>`<p class="mu">${esc(w)}</p>`).join('')}</details>`:'<p class="mu">Semua benar.</p>'}</div>`;
-  $('t').innerHTML=modeBar()+r+`<div class="box"><p class="mu">Learn test: 10 soal pilihan ganda acak dari ${n} kartu${s==='jp'?' di levelmu. Arah soal diacak: kanji ke furigana, furigana ke kanji, kanji atau furigana ke arti, dan arti ke kanji atau furigana':'. Arah soal diacak antara kata dan arti'}.</p><div class="row"><button class="btn" ${n<4?'disabled':''} onclick="startL()">${LT?'Tes lagi':'Mulai tes'}</button></div></div>`;
+  const w=((S.lt&&S.lt[s])||0)+LTCD-Date.now();
+  $('t').innerHTML=modeBar()+r+`<div class="box"><p class="mu">Learn test: ${LTN} soal pilihan ganda acak dari ${n} kartu${s==='jp'?' di levelmu. Arah soal diacak: kanji, furigana, dan arti, saling berganti':'. Arah soal diacak antara kata dan arti'}. Sebuah kotoba dikuasai setelah kamu menjawabnya benar ${MAST} kali, arah apa pun. Satu sesi bisa diulang tiap 10 menit.</p><div class="row"><button class="btn" id="lbtn" ${n<4||w>0?'disabled':''} onclick="startL()">${LT?'Tes lagi':'Mulai tes'}</button><span class="mu" id="lcd"></span></div></div>`;
+  clearInterval(LTI);
+  if(w>0){const tk=()=>{const e=$('lcd');if(!e){clearInterval(LTI);return}const l=(S.lt[s]||0)+LTCD-Date.now();if(l<=0){clearInterval(LTI);e.textContent='';const b=$('lbtn');if(b)b.disabled=false;return}e.textContent='Bisa diulang dalam '+mmss(Math.ceil(l/1000))};tk();LTI=setInterval(tk,1000)}
 }
 function showL(){
   const q=LT.list[LT.i];
@@ -251,25 +266,24 @@ function showL(){
 function pickL(btn,q){
   const i=+btn.dataset.i,ok=i===q.a,d=S.d[S.view];
   document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.i===q.a)b.classList.add('ok')});
-  if(!ok){btn.classList.add('no');LT.wrong.push([q.c.f,q.c.r,q.c.m].filter(Boolean).join(' · '))}else LT.ok++;
-  const a=d.st[q.t]||(d.st[q.t]=[0,0]);a[1]++;if(ok)a[0]++;addXP(ok?3:1);
+  if(!ok){btn.classList.add('no');LT.wrong.push([q.c.f,q.c.r,q.c.m].filter(Boolean).join(' · '))}else{LT.ok++;q.c.ok=(q.c.ok||0)+1}
+  const a=d.st[q.t]||(d.st[q.t]=[0,0]);a[1]++;if(ok)a[0]++;
+  if(LT.i+1===LT.list.length){S.lt=S.lt||{};S.lt[S.view]=Date.now()}
+  addXP(ok?3:1);
   $('fb').innerHTML=`<div class="row"><button class="btn" onclick="LT.i++;vLearn()">${LT.i+1===LT.list.length?'Lihat skor':'Soal berikutnya'}</button></div>`;
   $('fb').querySelector('button').focus();
 }
-function vVocab(){
-  const v=S.d[S.view].v.filter(x=>x.t<=vb());if(VM==='test'){vLearn();return}const d=v.filter(x=>x.due<=Date.now());
-  if(!d.length){const nx=v.map(x=>x.due).sort((a,b)=>a-b)[0];
-    $('t').innerHTML=modeBar()+`<div class="box"><div class="q">Tidak ada kartu yang jatuh tempo.</div><p class="mu">Total ${v.length} kartu.${nx?' Kartu berikutnya: '+new Date(nx).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})+'.':''}</p></div>`;return}
-  C=d[Math.floor(Math.random()*d.length)];flip=false;drawC(d.length);
+function vFlash(){
+  const s=S.view,v=S.d[s].v.filter(x=>x.t<=vb());
+  if(!v.length){$('t').innerHTML=modeBar()+'<div class="box">Belum ada kartu di level ini. Tambah di tab Tambah data.</div>';return}
+  if(!FC||FC.s!==s||FC.n!==v.length)FC={s,n:v.length,deck:shuf(v),i:0,f:false};
+  showF();
 }
-function drawC(n){
-  const s=S.view,big=C.f.length>10?'1.7rem':C.f.length>5?'2.4rem':'3rem';
-  $('t').innerHTML=modeBar()+`<div class="box"><div class="mu">${n} kartu jatuh tempo · ${esc(s==='jp'?'Bab '+C.t:SUBJ[s].lab(C.t))} · Kotak ${C.box+1} dari 5</div><div class="jp" style="font-size:${big}">${esc(C.f)}</div><div class="back">${flip?`${C.r?`<b>${esc(C.r)}</b><br>`:''}${esc(C.m)}`:''}</div><div class="row" style="justify-content:center">${flip?`<button class="btn alt" onclick="rate(0)">Lupa</button><button class="btn" onclick="rate(1)">Ingat</button>`:`<button class="btn" onclick="flip=true;drawC(${n})">Tampilkan jawaban</button>`}</div></div>`;
+function showF(){
+  const c=FC.deck[FC.i],s=S.view,big=c.f.length>10?'1.7rem':c.f.length>5?'2.4rem':'3rem';
+  $('t').innerHTML=modeBar()+`<div class="box" onclick="FC.f=!FC.f;showF()" style="cursor:pointer"><div class="mu">${FC.i+1} / ${FC.deck.length} · ${esc(s==='jp'?'Bab '+c.t:SUBJ[s].lab(c.t))}</div><div class="jp" style="font-size:${big}">${esc(c.f)}</div><div class="back">${FC.f?`${c.r?`<b>${esc(c.r)}</b><br>`:''}${esc(c.m)}`:'<span class="mu">Ketuk kartu untuk melihat jawaban</span>'}</div></div><div class="row" style="justify-content:center"><button class="btn alt" onclick="FC.i=(FC.i-1+FC.deck.length)%FC.deck.length;FC.f=false;showF()">‹ Sebelumnya</button><button class="btn" onclick="FC.i=(FC.i+1)%FC.deck.length;FC.f=false;showF()">Berikutnya ›</button></div>`;
 }
-function rate(ok){
-  if(ok){C.box=Math.min(C.box+1,4);C.due=Date.now()+DAYS[C.box]*864e5}else{C.box=0;C.due=Date.now()+6e5}
-  addXP(ok?5:1);vVocab();
-}
+function vVocab(){if(VM==='test')vLearn();else vFlash()}
 
 /* Progres */
 function vProg(){
@@ -360,7 +374,7 @@ function setItems(s,si,k){
 }
 const bestOf=(x,si,k)=>{const a=x.log.filter(l=>l.st===si&&l.k===k);return a.length?Math.max(...a.map(l=>l.score)):null};
 const passed=s=>{const x=S.ex[s];let n=0;SUBJ[s].stages.forEach((_,si)=>{for(let k=0;k<SETS;k++){const b=bestOf(x,si,k);if(b!==null&&b>=PASS)n++}});return n};
-function setLv(s,si){const x=S.ex[s];if(x.anc[si]==null)x.anc[si]=slotIdx();x.v=si;x.dk=null;x.act=null;S.cur[s]=si;save();subj()}
+function setLv(s,si){if(lockedStage(s,si))return;const x=S.ex[s];if(x.anc[si]==null)x.anc[si]=slotIdx();x.v=si;x.dk=null;x.act=null;S.cur[s]=si;save();subj()}
 function exInfo(x,si,k,P,now){
   const b=bestOf(x,si,k),c=x.log.filter(g=>g.st===si&&g.k===k).length,n=Math.min(25+k%6,P.length),sec=Math.min(300,Math.max(180,n*10)),tOk=now>=x.anc[si]+k,pb=k?bestOf(x,si,k-1):PASS,sOk=pb!==null&&pb>=PASS;
   let st,tg;
@@ -375,7 +389,7 @@ function vExam(){
   if(x.act){if(x.act.end<=Date.now()){finish(s,true);return}showE();return}
   const si=Math.min(x.v==null?S.cur[s]:x.v,ST.length-1),l=x.last;
   const tabs=`<div class="row">${ST.map((g,i)=>`<button class="btn${i===si?'':' alt'}" onclick="S.ex['${s}'].v=${i};S.ex['${s}'].dk=null;vExam()">${esc(g[0])}</button>`).join('')}</div>`;
-  if(x.anc[si]==null){$('t').innerHTML=tabs+`<div class="box">Level ${esc(ST[si][0])} terkunci. Lulus soal ke-${SETS} di level sebelumnya dengan skor ${PASS} ke atas untuk membukanya.</div>`;return}
+  if(lockedStage(s,si)){$('t').innerHTML=tabs+`<div class="box">Level ${esc(ST[si][0])} terkunci. Selesaikan semua ${SETS} soal level ${esc(ST[si-1][0])} dengan skor ${PASS} ke atas untuk membukanya.</div>`;return}if(x.anc[si]==null)x.anc[si]=slotIdx();
   const P=pool(s).filter(q=>q.t<=ST[si][2]),now=slotIdx();
   clearTimeout(NT);NT=setTimeout(()=>{if(S.view===s&&S.tab==='exam'&&!S.ex[s].act)vExam()},slotTime(now+1)-Date.now()+500);
   if(x.dk!=null&&x.dk>=0&&x.dk<SETS){
@@ -412,9 +426,9 @@ function finish(s,to){
   const d=S.d[s],wrong=[],prev=bestOf(x,a.si,a.k);let ok=0;
   a.items.forEach((it,i)=>{const st=d.st[it.t]||(d.st[it.t]=[0,0]);st[1]++;if(a.ans[i]===it.a){ok++;st[0]++}else wrong.push({q:it.q,a:it.o[it.a]})});
   const n=a.items.length,score=Math.round(ok/n*100),pass=score>=PASS,used=Math.min(a.sec,Math.round((Date.now()-a.t0)/1000)),ST=SUBJ[s].stages;
-  x.log.push({st:a.si,k:a.k,ts:Date.now(),score,ok,n,used,to:!!to});if(x.log.length>400)x.log.shift();
+  const wasAll=allPassed(s,a.si);x.log.push({st:a.si,k:a.k,ts:Date.now(),score,ok,n,used,to:!!to});if(x.log.length>400)x.log.shift();
   x.last={score,pass,wrong,to:!!to,label:a.label,n,ok,si:a.si,k:a.k};x.act=null;x.dk=a.k;x.v=a.si;
-  if(pass&&a.k===SETS-1&&a.si<ST.length-1&&x.anc[a.si+1]==null){x.anc[a.si+1]=slotIdx()+1;S.cur[s]=a.si+1}
+  if(!wasAll&&allPassed(s,a.si)&&a.si<ST.length-1){x.anc[a.si+1]=slotIdx()+1;S.cur[s]=a.si+1}
   addXP(pass&&(prev===null||prev<PASS)?50:5);
   if(S.view===s&&S.tab==='exam')subj();
 }
@@ -527,7 +541,7 @@ function fix(){
   KEYS.forEach(s=>{const n=SUBJ[s].stages.length;let x=S.ex[s];if(!x||!x.log)x=S.ex[s]={log:[],act:null,last:null,anc:[]};
     for(let i=0;i<n;i++)if(x.anc[i]===undefined)x.anc[i]=null;
     if(x.anc[0]==null)x.anc[0]=slotIdx();if(x.anc[S.cur[s]]==null)x.anc[S.cur[s]]=slotIdx()});
-  const v=S.sv||0;
+  KEYS.forEach(s=>{while(S.cur[s]>0&&lockedStage(s,S.cur[s]))S.cur[s]--});if(!['exam','quiz','vocab','data'].includes(S.tab))S.tab='exam';const v=S.sv||0;
   if(v<3){const X=extras();KEYS.forEach(s=>X[s].forEach(q=>{if(!S.d[s].q.some(y=>y.q===q.q))S.d[s].q.push(q)}))}
   if(v<4)bank().forEach(q=>{if(!S.d.jp.q.some(y=>y.q===q.q))S.d.jp.q.push(q)});
   if(v<5)bank2().forEach(q=>{if(!S.d.jp.q.some(y=>y.q===q.q))S.d.jp.q.push(q)});
